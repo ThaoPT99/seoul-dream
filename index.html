@@ -1,0 +1,764 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Seoul Dream • Thị trấn Byeol</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6e9e2;color:#46283c;font:15px "Segoe UI",sans-serif;min-height:100dvh;display:grid;place-items:center}button{border:0;cursor:pointer;font:inherit;font-weight:700;color:inherit;background:#f9ebec;border-radius:13px;padding:10px;touch-action:manipulation}button:hover{filter:brightness(1.05);box-shadow:0 2px 10px #75295726}button:active{scale:.97}button:disabled{cursor:default}main{width:min(100%,1600px);background:#fffbf5;box-shadow:0 10px 80px #68254625}header,.row,nav{display:flex;align-items:center;gap:9px;justify-content:space-between}header{padding:13px 2%;flex-wrap:wrap}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif}h1{font-size:26px;color:#8c345b}small{font-size:12px;color:#795970}#stock{display:flex;gap:6px;flex-wrap:wrap}#stock b,.pill{background:#fff1f3;padding:7px 12px;border-radius:30px;font-size:14px}#stock b:nth-child(2){background:#e5f3ff}#stock b:nth-child(3){background:#fff1ca}#layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,30%,440px)}#garden{position:relative;overflow:hidden;isolation:isolate;background:url(assets/garden.png) center/100% 100%;aspect-ratio:1.5;container-type:inline-size;cursor:crosshair;user-select:none;align-self:center}#world{background:#342137;display:grid;align-content:center}#hero{position:absolute;translate:-50% -87%;width:29%;aspect-ratio:1;pointer-events:none;transition:left var(--time) linear,top var(--time) linear;z-index:1}.doll{position:relative;width:100%;aspect-ratio:1;isolation:isolate;filter:drop-shadow(0 3px 2px #3e1f4538)}.doll:before{content:'';position:absolute;bottom:7%;background:#42213c40;width:42%;height:5%;left:29%;border-radius:50%;filter:blur(2px)}.body{position:absolute;inset:0 31.25%;background:url(assets/dolls.png);background-position:var(--p) 0;background-size:400% 100%;background-repeat:no-repeat;clip-path:inset(7% 0 9%)}.dress1{clip-path:polygon(5% 6%,95% 6%,95% 58%,100% 69%,100% 91%,0 91%,0 69%,5% 58%);inset:0 29.6%;background-size:367.65% 100%;background-position:32.85% 0}.dress0{clip-path:inset(7% 1% 9% 0)}.body,.wings,.crown{pointer-events:none}.wings,.crown{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.wings{animation:flutter 1.8s ease-in-out infinite alternate}.walk .doll{animation:walk .26s infinite alternate}.jump .doll{animation:jump .42s}.shine{animation:twinkle 1s alternate infinite}@keyframes flutter{to{transform:scaleX(.87) translateY(2%)}}@keyframes walk{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-4%)}}@keyframes jump{50%{transform:translateY(-10%)}}@keyframes twinkle{to{opacity:.32}}
+.node{position:absolute;display:grid;place-items:end center;background:none;padding:0;z-index:2}.node span,#quest{background:#fff9ea;color:#532943;border:2px solid #ffedcf;border-radius:24px;padding:.48em .85em;box-shadow:0 3px 10px #48202444;font-size:clamp(12px,1.65cqw,20px);white-space:nowrap}.node:hover{box-shadow:none}.node:hover span{background:#ffe6aa}.node:disabled span{opacity:.72}.node.bonus span{background:#ffe6a0;border-color:white}#n0{left:2%;top:24%;width:24%;height:29%}#n1{right:3%;top:23%;width:24%;height:28%}#n2{left:37%;bottom:6%;width:26%;height:26%}#quest{position:absolute;top:3%;left:50%;translate:-50%;background:#452337ea;color:white;cursor:pointer;font-weight:600}#message{position:absolute;top:16%;left:50%;translate:-50%;z-index:4;pointer-events:none;text-align:center;background:#fff7e7;color:#80315b;font-weight:bold;padding:8px 16px;border-radius:18px;font-size:clamp(12px,1.65cqw,19px)}#message:empty{display:none}#tip{background:#43263e;color:#ffefdc;font-size:14px;text-align:center;padding:11px}aside{padding:14px 16px;display:flex;flex-direction:column;gap:12px}nav{gap:4px;background:#f5e8e8;border-radius:16px;padding:4px}nav button{background:transparent;flex:1;padding:10px 3px;font-size:14px}.active,.primary{background:#973c64;color:white}.primary{padding:12px 19px}.brief{background:linear-gradient(120deg,#472542,#753759);color:#fff4db;border-radius:18px;padding:14px;line-height:1.5}.brief small{color:#ffdca2;font-weight:700}.brief b{font-size:17px}.brief button{font-size:12px;padding:5px 9px;color:#642c50;background:#ffeed9}#panel{display:grid;gap:9px}.item{padding:9px;border:1px solid #ebd9d6;border-radius:15px;display:flex;align-items:center;gap:8px;background:white}.item.chosen{border-color:#ba537c;background:#fff1f4}.icon{width:52px;height:58px;flex:none;display:grid;place-items:center;border-radius:11px;background:var(--bg);font-size:32px;overflow:hidden}.icon .doll{width:65px;margin:-4px -6px}.item div:nth-child(2){flex:1}.item button{font-size:13px;padding:9px;white-space:nowrap}.cost{font-size:13px;margin-top:4px}.low{color:#b53450}.wide{width:100%}#bottom{margin-top:auto}#progress{height:6px;background:#f4dfdf;border-radius:12px;overflow:hidden;margin:7px 0}#progress div{height:100%;background:#bd6488}.faint{font-size:13px;color:#7a5066;line-height:1.5}dialog{background:#fff9f0;color:inherit;width:min(740px,96vw);border:0;padding:20px;border-radius:24px;text-align:center;box-shadow:0 20px 80px #29112755}dialog::backdrop{background:#291328b8;backdrop-filter:blur(5px)}#lineup{display:flex;background:radial-gradient(ellipse at 50% 100%,#f9be99 0%,#995576 35%,#402342 90%);border-radius:18px;padding:18px 0;margin:15px 0;color:white;overflow:hidden}.model{width:25%;font-size:14px;animation:enter .6s both}.model .doll{width:130%;margin-left:-15%}.model b{display:block;color:#ffdf87}.model.me{border-radius:15px;background:#fff2}dialog p{margin:12px auto;line-height:1.65}@keyframes enter{from{opacity:0;transform:translateY(45px)}}#save{font-size:11px}#info{border-radius:50%;padding:6px 12px}#rank{font-weight:700;color:#80365c}
+@media(max-width:900px){#layout{display:block}header{padding:8px 12px}h1{font-size:21px}#stock{order:3;width:100%;justify-content:center}#stock b{padding:5px 9px;font-size:13px}aside{padding:12px;gap:9px}#tip{font-size:12px;padding:7px}.brief{padding:10px 12px}.brief b{font-size:15px}.item{padding:6px 10px}.model{font-size:12px}dialog{padding:12px}#message{width:max-content;max-width:85%}#rank{font-size:13px}#quest{padding:4px 10px}.node span{padding:4px 6px}}
+.levels{display:grid;gap:10px;margin:15px 0}.levels button{padding:15px;text-align:left;display:grid;gap:5px;border:1px solid #e8bccb;background:#fff2ee}.levels strong{font-size:18px;color:#96325b}.levels button:last-child{background:#632847;color:#fff}.levels button:last-child strong,.levels button:last-child small{color:#ffe4ab}.levels small{font-weight:500;font-size:14px}.flowerMeta{color:#823050;font-size:14px;font-variant-numeric:tabular-nums}.clockbar{height:7px;background:#f7dfe5;margin:12px 0 16px;border-radius:8px;overflow:hidden}#sand{height:100%;background:linear-gradient(90deg,#ca3c50,#eba654,#47ad8d);transform-origin:left}#mini .arena{gap:3px;padding:0 3px}#mini .lane i{font-size:clamp(27px,8vw,46px)}#mini .lane b{padding:4px 10px}#mini .lane.good{background:#90eacaba}#mini .lane.bad{background:#f98387bd}</style>
+<main><header><h1>✿ Seoul Dream</h1><div id="stock"></div><div class="row"><span id="rank"></span><button id="info" onclick="guideTown()">?</button></div></header>
+<div id="layout"><div id="world"><div id="garden"><div id="hero"></div><button id="quest"></button><div id="message" role="status"></div><button class="node" id="n0"></button><button class="node" id="n1"></button><button class="node" id="n2"></button></div><div id="tip"></div></div>
+<aside><div id="brief" class="brief"></div><nav id="tabs"></nav><section id="panel"></section><div id="bottom"><div class="row"><small id="next"></small><small id="save"></small></div><div id="progress"><div></div></div><button class="primary wide" id="play" onclick="compete()">✦ Thi thời trang · đấu với 3 máy</button></div></aside></div></main>
+<dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),key='seoulDreamV1'
+let s={bag:[0,0,0],owned:[[0],[0],[0]],gear:[0,0,0],rp:0,round:0,bonus:0,wins:0},tab=0,show=false
+try{Object.assign(s,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='✓ Đã lưu trên máy'}catch{$('save').textContent='Không lưu được'}}
+const mat=['Hoa','Pha lê','Sao'],ko=['벚꽃','수정','별'],icons=['🌸','💎','⭐'],color=['#ede0d1','#ffe0e6','#ddf3ff','#f3e2ff'],names=[['Dạo phố','Hanbok anh đào','Váy băng lam','Dạ hội ngân hà'],['Tóc tự nhiên','Hoa cài tóc','Vương miện băng','Vương miện sao'],['Không cánh','Cánh hoa đào','Cánh pha lê','Cánh tinh tú']],slots=['Trang phục','Cài tóc','Đôi cánh'],tiers=['Đồng','Bạc','Vàng','Bạch kim','Kim cương','Thách đấu']
+const themes=[
+['벚꽃 한복을 입어 보세요.','Mặc Hanbok anh đào.',[1,0,0]],
+['파란 드레스와 꽃 장식','Váy xanh lam và hoa cài tóc.',[2,1,0]],
+['별 왕관과 별빛 날개','Vương miện sao và cánh tinh tú.',[0,3,3]],
+['벚꽃 한복과 수정 날개','Hanbok anh đào và cánh pha lê.',[1,0,2]],
+['별빛 드레스와 얼음 왕관','Váy ngân hà và vương miện băng.',[3,2,0]],
+['파란 드레스와 분홍 날개','Váy xanh lam và cánh hoa đào.',[2,0,1]],
+['별빛 드레스와 별 왕관','Váy ngân hà và vương miện sao.',[3,3,0]],
+['꽃 장식과 분홍 날개','Hoa cài tóc và cánh hoa đào.',[0,1,1]],
+['얼음 왕관과 수정 날개','Vương miện băng và cánh pha lê.',[0,2,2]]]
+const theme=()=>{
+ const extras=s.owned[0].filter(j=>j>=4)
+ if(extras.length&&s.round%3===2){
+ const j=extras[Math.floor(s.round/3)%extras.length]
+ return [titleKR[j]+' 스타일로 꾸며 보세요.', 'Phối đồ với bộ '+names[0][j]+'.',[j,0,0]]
+ }
+ return themes[s.round%themes.length]
+},tier=()=>Math.min(5,Math.floor(s.rp/100))
+function doll([d,h,w],mine=false){
+ const ink=['','#ff92ac','#9ce9ff','#ffd066'],dark=['','#b4416a','#5973c0','#714498']
+ const pair=shape=>shape+'<g transform="translate(100 0) scale(-1 1)">'+shape+'</g>'
+ const wing=['','M46 54 Q23 29 4 32 Q5 58 31 57 Q10 62 19 78 Q35 81 46 54','M45 55 L7 26 12 49 3 44 19 62 11 62 23 74Z','M45 57 Q21 49 5 23 Q1 37 14 48 L6 45 Q7 57 24 61 L13 61 Q20 73 41 68Z'][w]
+ let wings=w?'<svg class="wings"'+wingStyle(w,mine)+' viewBox="0 0 100 100">'+pair('<path d="'+wing+'" fill="'+ink[w]+'" stroke="#fff7d1" stroke-width="1.2" opacity=".94"/><path d="M38 56Q19 50 10 37M34 60L22 68" stroke="white" fill="none"/><path d="M15 41l2 5 4 1-4 1-2 5-1-5-5-1 5-1Z" fill="'+dark[w]+'"/>')+'</svg>':''
+ let crown=h?'<svg class="crown" viewBox="0 0 100 100">'+(h===1?[0,1,2].map((i)=>'<g transform="translate('+(38+i*3)+' '+(21-i*3)+') scale(.76)">'+[0,72,144,216,288].map(a=>'<ellipse cy="-2.2" rx="1.8" ry="2.5" transform="rotate('+a+')" fill="#ffacbf" stroke="#fff2dd" stroke-width=".5"/>').join('')+'<circle r="1.3" fill="#ffdc65"/></g>').join(''):'<path d="M41 8L46 12 50 3 54 12 59 8 56 16Q50 14 44 16Z" fill="'+ink[h]+'" stroke="'+dark[h]+'" stroke-width=".65"/><path fill="'+dark[h]+'" d="M50 8L52 12 50 14 48 12Z"/><path class="shine" fill="white" d="M55 5l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>')+'</svg>':''
+ return '<div class="doll">'+wings+outfit(w,mine)+'<div class="body dress'+d+' sheet'+Math.floor(d/4)+'" style="--p:'+(d%4)*100/3+'%"></div>'+crown+aura(d)+'</div>'
+}
+function cost(t,j){let a=[0,0,0];if(j){a[j-1]=[5,3,9][t];a[j%3]=[2,1,4][t];if(t===2)a[(j+1)%3]=2}return a}
+function fits(a){return a.every((v,i)=>v<=s.bag[i])}
+function score(g,target=theme()[2]){
+ const r=target.filter(Boolean).length,m=target.filter((v,i)=>v&&v===g[i]).length
+ const colors=[family(g[0]),g[1],g[2]].filter(Boolean),match=colors.some((v,i)=>colors.indexOf(v)!==i)
+ return [Math.round(70*m/r),colors.length*7,match?9:0]
+}
+const total=a=>a.reduce((x,y)=>x+y,0)
+function render(){
+ $('stock').innerHTML=s.bag.map((v,i)=>'<b>'+icons[i]+' '+mat[i]+' × '+v+'</b>').join('')
+ $('stock').innerHTML+='<button onclick="threadInfo()">🧵 Chỉ × '+s.thread+'</button>'
+ $('hero').innerHTML=doll(s.gear,true)+mate()
+ $('rank').textContent='♛ '+tiers[tier()]+' · '+s.rp+' RP'
+ $('next').textContent=tier()===5?'Hạng cao nhất':(100-s.rp%100)+' RP tới '+tiers[tier()+1]
+ $('progress').firstChild.style.width=(tier()===5?100:s.rp%100)+'%'
+ $('brief').innerHTML='<div class="row"><small>CHỦ ĐỀ '+(s.round+1)+' · '+s.wins+' LẦN THẮNG</small><button onclick="show=!show;render()">'+(show?'Ẩn dịch':'Dịch nghĩa')+'</button></div><b lang="ko">'+theme()[0]+'</b>'+(show?'<div>'+theme()[1]+'</div>':'')
+ $('tabs').innerHTML=slots.map((l,i)=>'<button class="'+(i===tab?'active':'')+'" onclick="tab='+i+';render()">'+l+'</button>').join('')
+ $('panel').innerHTML=tab===0?rack():names[tab].map((name,j)=>{
+ let a=cost(tab,j),have=s.owned[tab].includes(j),on=s.gear[tab]===j,ok=fits(a)
+ let pic=tab===0?doll([j,0,0]):['–',...(tab===1?['🌸','❄️','👑']:['🦋','💠','✨'])][j]
+ return '<div class="item '+(on?'chosen':'')+'"><div class="icon" style="--bg:'+color[j]+'">'+pic+'</div><div><b>'+name+'</b><div class="cost">'+(have?'<small>'+(on?'Đang mặc':'Trong tủ đồ')+'</small>':a.map((v,i)=>v?'<span class="'+(v>s.bag[i]?'low':'')+'">'+icons[i]+v+'</span>':'').join(' '))+'</div></div><button id="item'+j+'" class="'+(!have&&ok?'primary':'')+'" onclick="equip('+j+')" '+(on?'disabled':'')+'>'+(on?'✓':have?'Mặc':ok?'Chế tạo':'Còn thiếu')+'</button></div>'
+ }).join('')+'<div class="faint">Tủ đồ '+(s.owned.flat().length-3)+'/21 · Chế tạo xong sẽ tự mặc. Chọn món đầu để tháo.</div>'
+ $('panel').insertAdjacentHTML('beforeend',tracker()); $('quest').textContent='×2  ·  '+ko[s.bonus]+' 채집하기  ?'
+ nodes();townUI();save()
+}
+let msgTimer,ctx
+function say(str){$('message').textContent=str;$('tip').textContent=str;clearTimeout(msgTimer);msgTimer=setTimeout(()=>{$('message').textContent='';tip()},2800)}
+function tip(){if(inTown){$('tip').textContent=T.actions===0?'Chạm vào địa điểm để đi · Thử ghé Hang pha lê tìm chiếc chìa khóa cổ.':events[eventId()][1]+' · '+events[eventId()][2];return}$('tip').textContent='Chọn Hứng hoa, Lật thẻ hoặc Xếp câu. Điểm màu vàng đang có thưởng ×2.'}
+function sound(f){try{ctx??=new AudioContext();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;g.gain.value=.055;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.start();o.stop(ctx.currentTime+.36)}catch{}}
+function equip(j){
+ let a=cost(tab,j),have=s.owned[tab].includes(j)
+ if(!have){
+ if(!fits(a)){say('Còn thiếu '+a.map((v,i)=>v>s.bag[i]?icons[i]+(v-s.bag[i]):'').join(' '));return}
+ s.bag=s.bag.map((v,i)=>v-a[i]);s.owned[tab].push(j)
+ }
+ s.gear[tab]=j;render();say((have?'Đã chọn ':'Đã chế tạo và mặc ')+names[tab][j]);sound(659);setTimeout(()=>sound(988),120)
+ if(innerWidth<=900)$(inTown?'town':'garden').scrollIntoView({block:'center',behavior:'smooth'})
+}
+let moving=false,x=50,y=60
+const pts=[[28,53],[73,50],[50,68]]
+function nodes(){ko.forEach((k,i)=>{
+ const b=$('n'+i);b.classList.toggle('bonus',s.bonus===i);b.innerHTML='<span>'+k+'<small>'+titles[i]+'</small></span>'
+})}
+function move(a,b,i=-1){
+ if(moving||document.querySelector('dialog[open]'))return
+ let hero=$('hero'),ms=Math.max(190,Math.hypot(a-x,(b-y)*.67)*17)
+ moving=true;hero.style.setProperty('--time',ms+'ms');hero.className='walk';hero.style.left=a+'%';hero.style.top=b+'%';x=a;y=b
+ setTimeout(()=>{
+ moving=false;hero.className=''
+ if(i===-1)return
+ if(!document.querySelector('dialog[open]'))launch(i)
+ },ms)
+}
+ko.forEach((k,i)=>$('n'+i).onclick=()=>move(...pts[i],i))
+$('garden').onclick=e=>{if(e.target!==$('garden'))return;let r=e.target.getBoundingClientRect();move(Math.max(28,Math.min(73,(e.clientX-r.left)*100/r.width)),Math.max(40,Math.min(68,(e.clientY-r.top)*100/r.height)))}
+$('quest').onclick=()=>say('Hái '+mat[s.bonus].toLowerCase()+' '+icons[s.bonus]+' để nhận gấp đôi!')
+function modal(html){$('modal').innerHTML=html;$('modal').showModal()}
+function help(){modal('<h2>Chào mừng đến Vườn sao</h2><p>Chạm vào cây hoa để bắt hình, mỏ pha lê để lật thẻ hoặc vườn sao để xếp câu. Hoàn thành một ván để nhận nguyên liệu. Điểm có nhãn vàng nhân đôi phần thưởng và đổi sau khi nhận.</p><p>🌸 벚꽃 · Hoa anh đào &nbsp; 💎 수정 · Pha lê &nbsp; ⭐ 별 · Sao</p><p>Chọn món trong tủ để chế tạo rồi mặc. Hãy xem chủ đề trước khi tiêu nguyên liệu!</p><p>70 điểm chia đều cho các món đúng đề, 7 điểm cho mỗi ô có đồ chế tạo, 9 điểm nếu hai món cùng bộ. Máy tính điểm theo cùng luật. Đồng điểm thì đồng hạng.</p><p>Hạng 1 / 2 / 3 / 4 lần lượt nhận +40 / +20 / +5 / −10 RP. Mỗi 100 RP lên một bậc. Kết quả được lưu cục bộ nếu trình duyệt cho phép.</p><button class="primary" onclick="this.closest(\'dialog\').close()">Đã hiểu</button>')}
+function compete(){
+ if(moving){say('Chờ nhân vật tới nơi rồi thi nhé!');return}
+ let [kr,vi,target]=theme(),before=tier(),list=[]
+ function add(name,g,me=false){let parts=score(g,target);list.push({name,g,me,parts,pts:total(parts)})}
+ add('Bạn',s.gear.slice(),true)
+ ;['Hana','Yuri','Minji'].forEach((name,i)=>{
+ let g=target.map((v,j)=>v&&Math.random()<.16+.11*tier()+i*.1?v:rand(4))
+ if(s.round>0&&rand(2))g[0]=4+rand(12);if(s.round===0)g=[i===0?1:2,0,i===2?2:0]
+ add(name,g)
+ })
+ let me=list[0],rank=1+list.filter(p=>p.pts>me.pts).length
+ list.sort((a,b)=>b.pts-a.pts)
+ let delta=Math.max(-s.rp,[40,20,5,-10][rank-1]);s.rp+=delta;s.round++;if(rank===1)s.wins++
+ let loot=rand(3),num=5-rank;s.bag[loot]+=num;show=false;unique(T.bits,4);let tripPrize=earn(5,'Thi thời trang');sound(523);setTimeout(()=>sound(rank===1?1047:698),210)
+ modal('<small>SÀN DIỄN SEOUL • TRẬN '+s.round+' • 3 ĐỐI THỦ MÁY</small><h2>'+kr+'</h2>'+vi+'<div id="lineup">'+list.map((p,i)=>'<div class="model '+(p.me?'me':'')+'" style="animation-delay:'+i*.15+'s">'+p.name+doll(p.g,p.me)+'<b>'+p.pts+' điểm</b></div>').join('')+'</div><h2>Hạng '+rank+'/4 · '+(delta>=0?'+':'')+delta+' RP · +'+num+icons[loot]+'</h2><p>'+tripPrize+'</p><p>Đúng đề '+me.parts[0]+'/70 · Trang bị '+me.parts[1]+'/21 · Phối bộ '+me.parts[2]+'/9<br>'+(before!==tier()?(before<tier()?'Thăng hạng! ':'Xuống hạng · '):'')+tiers[tier()]+' · '+s.rp+' RP</p><button class="primary" onclick="this.closest(\'dialog\').close()">Phối đồ cho trận tiếp theo</button>')
+}
+</script><style>
+#mini{width:min(660px,96vw);padding:0;overflow:auto;background:#fffaf3;--accent:#93375d;--soft:#ffe2ea;max-height:94dvh}
+#mini[data-game="1"]{--accent:#24598d;--soft:#deefff}
+#mini[data-game="2"]{--accent:#583d8c;--soft:#ede3ff}
+#mini .top{padding:15px 20px;background:var(--accent);color:white;font-size:18px;font-weight:700}
+#mini .top button{padding:3px 10px;background:#ffffff23;color:white}
+#board{padding:18px}#mini h2{font:700 clamp(20px,4vw,26px) "Segoe UI",sans-serif;color:var(--accent)}
+#mini .go{background:var(--accent);color:white;padding:12px 24px}
+#mini p{margin:10px auto}#mini .meta{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:14px}
+#mini .arena{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background-image:linear-gradient(#ffe4efdb,#fff1e0aa);background-size:cover;background-position:center;border-radius:18px;overflow:hidden;margin:12px 0;padding:0 8px}
+.lane{height:clamp(155px,32vh,270px);position:relative;background:#fff4;border-radius:0;border-inline:1px dashed #fff9;overflow:hidden}
+.lane i{font:normal clamp(34px,6vw,56px) "Segoe UI Emoji",sans-serif;position:absolute;left:50%;translate:-50% 0;top:0;filter:drop-shadow(0 2px 2px #fff)}
+.lane b{position:absolute;bottom:6px;left:50%;translate:-50%;padding:5px 14px;background:white;border-radius:50px;color:var(--accent)}
+.lane.good{background:#a0f4c9b3}.lane.bad{background:#fc847d99}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.cards button{min-height:clamp(68px,12vh,100px);font-size:clamp(14px,2.4vw,19px);padding:3px;background:linear-gradient(135deg,#3565a2,#323670);color:white;border:3px double #b5dbff;transition:transform .2s}
+.cards button.vi{background:linear-gradient(135deg,#9b5388,#663477);border-color:#ffe1f4}
+.cards button.open,.cards button.found{background:white;color:#362852}
+.cards .found{background:#dcf6ea;border-color:#83c9b4;color:#21654e}
+#mini .strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;min-height:70px;padding:10px;border-radius:15px}
+#answer{border:2px dashed #b6a1cf;background:var(--soft);margin:15px 0 6px}
+#mini .strip button{background:white;color:var(--accent);border:1px solid #d2bddf;box-shadow:0 3px #dfd1e7;font-size:18px}
+#mini .strip button:disabled{opacity:.2}
+#mini .feedback{font-size:15px;min-height:26px;color:var(--accent);font-weight:700}
+#mini .review{padding:12px 15px;background:var(--soft);border-radius:14px;margin:14px auto;display:grid;gap:8px;text-align:left;max-width:480px}
+#mini .review button{padding:5px 8px;background:#fff9;font-size:13px}
+#mini .scoreline{background:var(--soft);border-radius:18px;padding:12px;margin-bottom:8px}
+#mini .loot{font-size:32px;font-weight:800;color:var(--accent)}
+#mini .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#mini .actions button{background:var(--soft);color:var(--accent)}
+#mini .actions .go{background:var(--accent);color:white}
+#mini .top span{font-size:13px}#mini .top strong{flex:1;text-align:left}
+.node span{display:grid;gap:1px}.node span small{color:#80365c;font-weight:600;font-size:clamp(10px,1.45cqw,16px)}
+@media(max-width:540px){#board{padding:12px}#mini .top{padding:10px;font-size:16px}.cards{gap:4px}#mini .strip button{font-size:16px;padding:8px}.node span{padding:3px 8px}#mini .actions button{padding:10px}#mini .row{gap:5px}}
+</style>
+<dialog id="mini"><div class="top row"><strong id="gameTitle"></strong><span id="mult"></span><button aria-label="Về vườn" onclick="leave()">×</button></div><section id="board"></section></dialog>
+<script>
+const titles=['Hứng hoa','Lật thẻ','Xếp câu']
+const vocab=[
+['벚꽃','Hoa anh đào','🌸'],['장미','Hoa hồng','🌹'],['해바라기','Hoa hướng dương','🌻'],['나비','Bướm','🦋'],['벌','Ong','🐝'],['나무','Cây','🌳'],['버섯','Nấm','🍄'],['별','Sao','⭐'],['달','Trăng','🌙'],['해','Mặt trời','☀️'],['구름','Mây','☁️'],['눈사람','Người tuyết','⛄'],['무지개','Cầu vồng','🌈'],['사과','Táo','🍎'],['딸기','Dâu tây','🍓'],['포도','Nho','🍇'],['수박','Dưa hấu','🍉'],['복숭아','Đào','🍑'],['우산','Ô','☂️'],['모자','Mũ','👒'],['왕관','Vương miện','👑'],['신발','Giày','👟'],['가방','Túi','👜'],['안경','Kính','👓'],['고양이','Mèo','🐱'],['토끼','Thỏ','🐰'],['강아지','Cún con','🐶'],['여우','Cáo','🦊'],['새','Chim','🐦'],['물고기','Cá','🐟'],['수정','Pha lê','💎'],['리본','Nơ','🎀'],['드레스','Váy đầm','👗'],['목도리','Khăn quàng','🧣'],['양말','Tất','🧦'],['우유','Sữa','🥛'],['커피','Cà phê','☕'],['물','Nước','💧'],['빵','Bánh mì','🍞'],['아이스크림','Kem','🍦']]
+const sentences=[
+['저는 한복을 입어요','Tôi mặc Hanbok.'],['저는 왕관을 써요','Tôi đội vương miện.'],['저는 신발을 신어요','Tôi đi giày.'],['저는 우유를 마셔요','Tôi uống sữa.'],['저는 커피를 좋아해요','Tôi thích cà phê.'],['저는 꽃을 모아요','Tôi thu thập hoa.'],['저는 친구를 만나요','Tôi gặp bạn.'],['저는 별을 봐요','Tôi ngắm sao.'],['저는 모자를 사요','Tôi mua mũ.'],['저는 드레스를 만들어요','Tôi may váy.'],['저는 학교에 가요','Tôi đến trường.'],['저는 안경을 써요','Tôi đeo kính.'],
+['분홍색 드레스를 입어 보세요','Hãy mặc thử váy màu hồng.'],['파란색 신발을 신어 보세요','Hãy đi thử giày màu xanh dương.'],['하얀 모자를 써 보세요','Hãy đội thử mũ trắng.'],['빨간 리본을 골라 주세요','Hãy chọn nơ đỏ giúp tôi.'],['예쁜 한복을 보여 주세요','Cho tôi xem bộ Hanbok đẹp nhé.'],['작은 가방을 찾아 주세요','Hãy tìm chiếc túi nhỏ giúp tôi.'],['따뜻한 커피를 한 잔 주세요','Cho tôi một ly cà phê nóng.'],['차가운 물을 한 잔 주세요','Cho tôi một ly nước lạnh.'],['노란 장미를 세 송이 주세요','Cho tôi ba bông hồng vàng.'],['검은 양말을 두 켤레 주세요','Cho tôi hai đôi tất đen.']]
+const mixUp=a=>{let b=a.slice();for(let i=b.length-1;i;i--){let j=rand(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+let g=null,timerId,frameId
+const board=html=>{$('board').innerHTML=html}
+function stopGame(){clearTimeout(timerId);cancelAnimationFrame(frameId);try{speechSynthesis.cancel()}catch{}}
+function leave(){stopGame();g=null;$('mini').close()}
+$('mini').oncancel=e=>{e.preventDefault();leave()}
+function later(fn,delay){clearTimeout(timerId);timerId=setTimeout(fn,delay)}
+function speak(text){
+ const warn=()=>{if($('audioMsg'))$('audioMsg').textContent='Không phát được giọng Hàn trên trình duyệt này.'}
+ try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.82;let voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(voice)u.voice=voice;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))warn()};speechSynthesis.speak(u)}catch{warn()}
+}
+function launch(i,hard=false){
+ stopGame();g={i,hard,boost:s.bonus===i?2:1,n:0,points:0,errors:0,lock:false,wrong:new Set()}
+ $('mini').dataset.game=i;$('gameTitle').textContent=icons[i]+' '+titles[i];$('mult').textContent=mat[i]+' ×'+g.boost
+ $('mini').style.setProperty('--garden',getComputedStyle($('garden')).backgroundImage)
+ if(!$('mini').open)$('mini').showModal()
+ if(i===0)return flowerMenu()
+ const info=['Chạm vào hình đang rơi đúng với từ tiếng Hàn. Trên máy tính, bạn cũng có thể nhấn 1, 2 hoặc 3.','Lật một thẻ xanh tiếng Hàn và một thẻ tím tiếng Việt để ghép cặp. Ghi nhớ vị trí nếu hai thẻ chưa khớp.','Đọc câu tiếng Việt rồi chọn các mảnh tiếng Hàn theo thứ tự. Chạm lại để gỡ. Có thể nghe câu mẫu hoặc mở gợi ý.']
+ const detail=['5 lượt · Ôn từ trước khi chơi','4 cặp · Ghép chữ Hàn với nghĩa tiếng Việt','3 câu ngắn · Đời sống hằng ngày']
+ const advanced=['7 lượt · 4 giây mỗi lượt · Chỉ tiếng Hàn','6 cặp · Không có hình minh họa','3 câu dài · Mua sắm và phối đồ']
+ board('<h2>'+['Hình nào đang rơi?','Tìm đôi cho pha lê','Ghép lời ước dưới sao'][i]+'</h2><p>'+info[i]+'</p><div class="scoreline">'+detail[i]+'<br><button class="go" style="margin-top:10px" id="easy" onclick="begin(false)">Chơi thường</button></div><div class="scoreline">'+advanced[i]+'<br><button style="margin-top:10px;background:white" id="hard" onclick="begin(true)">Thử thách · Kiếm 🧵</button></div><small>Thử thách thưởng 1 chỉ ánh trăng khi hoàn thành.  Thoát giữa chừng sẽ mất thưởng ván này.</small>')
+}
+function begin(h){
+ g.hard=h;g.items=mixUp(g.i===2?(h?sentences.slice(12):sentences.slice(0,12)):vocab).slice(0,[h?7:5,h?6:4,3][g.i])
+ ;[fall,memory,phrase][g.i]()
+}
+const meta=()=>'<div class="meta">Lượt '+(g.n+1)+' / '+g.items.length+'　·　Đúng '+g.points+'</div>'
+function flowerMenu(){
+ board('<h2>Hứng hoa theo nhịp</h2><p>Đọc chữ Hàn để bắt hình, rồi nhìn hình để bắt chữ Hàn. Chạm vào cột hoặc nhấn phím số. Nghĩa tiếng Việt chỉ hiện khi ôn tập và sau khi trả lời.</p><div class="levels">'+[
+ ['Học rồi thử','5 lượt · 3 lựa chọn · 8 giây','Ôn 5 từ trước khi chơi. Vào ván, thứ tự sẽ được xáo trộn.'],
+ ['Chơi thường','8 lượt · 4 lựa chọn · 4 → 2 giây','Các đáp án cùng chủ đề, tốc độ tăng dần.'],
+ ['Thử thách','10 lượt · 5 lựa chọn · 2,8 → 1,8 giây','Từ lượt 6, bắt hai đáp án theo thứ tự trong 3,4 → 2,4 giây. Đúng trọn 7/10 lượt nhận 1 🧵.']
+ ].map(([a,b,c],i)=>'<button id="'+['easy','normal','hard'][i]+'" onclick="startFlowers('+i+')"><strong>'+a+'</strong><span>'+b+'</span><small>'+c+'</small></button>').join('')+'</div><small>Đúng cả lượt mới tính điểm. Thoát giữa ván sẽ mất phần thưởng.</small>')
+}
+function startFlowers(level){
+ g.level=level;g.hard=level===2;g.streak=0;g.best=0;g.rounds=[]
+ g.items=mixUp(vocab).slice(0,[5,8,10][level]);g.extra=mixUp(vocab.filter(v=>!g.items.includes(v)))
+ if(level===0){
+ g.study=mixUp(g.items)
+ g.items=mixUp(g.study)
+ if(g.items[0]===g.study[0])g.items.push(g.items.shift())
+ board('<h2>Nhớ 5 từ trước khi vào vườn</h2><p>Chạm loa để nghe. Khi sẵn sàng, hãy thử nhận ra từng từ mà không cần bản dịch.</p><div class="review">'+g.study.map((v,i)=>'<div class="row"><span style="font-size:19px">'+v[2]+' <b lang="ko">'+v[0]+'</b> · '+v[1]+'</span><button aria-label="Nghe '+v[0]+'" onclick="speak(g.study['+i+'][0])">🔊</button></div>').join('')+'</div><div id="audioMsg"></div><button id="ready" class="go" onclick="startRecall()">Bắt đầu thử trí nhớ</button>')
+ }else fall()
+}
+function startRecall(){stopGame();fall()}
+const related=[
+ [0,1,2,5,6],[3,4,24,25,26,27,28,29],[7,8,9,10,11,12],[13,14,15,16,17],
+ [18,19,20,21,22,23,30,31,32,33,34],[35,36,37,38,39]
+]
+function fall(){
+ const w=g.items[g.n],duo=g.hard&&g.n>=5
+ const group=related.find(ids=>ids.includes(vocab.indexOf(w))).map(id=>vocab[id])
+ let others=mixUp((g.level?group:g.study).filter(a=>a!==w))
+ g.targets=[w]
+ if(duo){
+ let alt=others.find(v=>g.extra.includes(v))||g.extra[0]
+ g.extra.splice(g.extra.indexOf(alt),1);g.targets.push(alt);others=others.filter(v=>v!==alt)
+ }
+ g.rounds.push(g.targets);g.choices=mixUp([...g.targets,...others.slice(0,3+g.level-g.targets.length)])
+ g.lock=false;g.cursor=0;g.reverse=g.n%2===1
+ g.limit=[8000,4000-285*g.n,duo?3400-250*(g.n-5):2800-250*g.n][g.level]
+ board('<div class="row flowerMeta"><b>Lượt '+(g.n+1)+'/'+g.items.length+'</b><span>Đúng '+g.points+'　·　Chuỗi '+g.streak+'</span><b id="seconds"></b></div><div class="clockbar"><div id="sand"></div></div><h2 lang="ko">'+g.targets.map((v,j)=>'<span id="word'+j+'">'+(g.reverse?v[2]:v[0])+'</span>').join(' → ')+'</h2><div class="arena" style="grid-template-columns:repeat('+g.choices.length+',1fr)">'+g.choices.map((c,i)=>'<button class="lane'+(g.reverse?' koreanLane':'')+'" aria-label="'+(g.reverse?c[0]:c[1])+'" onclick="catchIt('+i+')" ><i>'+(g.reverse?c[0]:c[2])+'</i><b>'+(i+1)+'</b></button>').join('')+'</div><div class="feedback" id="fb">'+((g.reverse?'Chọn chữ Hàn':'Chọn hình')+(duo?' theo thứ tự →':' tương ứng'))+'</div>')
+ document.querySelectorAll('.koreanLane i').forEach((el,i)=>{el.lang='ko';el.style.font='bold '+Math.min(24,Math.floor((el.parentElement.clientWidth-4)/g.choices[i][0].length))+'px "Malgun Gothic",sans-serif';el.style.whiteSpace='nowrap';el.style.background='#fff9ed';el.style.borderRadius='5px';el.style.padding='4px 1px'})
+ let arena=document.querySelector('.arena')
+ arena.style.backgroundImage='linear-gradient(#ffe4efbb,#fff1e099),'+getComputedStyle($('garden')).backgroundImage
+ let lanes=arena.querySelectorAll('i'),bar=$('sand'),sec=$('seconds')
+ g.deadline=performance.now()+g.limit
+ function drop(t){
+ let f=Math.max(0,Math.min(1,1-(g.deadline-t)/g.limit))
+ lanes.forEach((el,i)=>el.style.top=(f*63+Math.sin(Math.PI*f)*(i%3-1)*8)+'%')
+ bar.style.transform='scaleX('+(1-f)+')';sec.textContent=((1-f)*g.limit/1000).toFixed(1)+' s'
+ if(f>=1)catchIt(-1);else frameId=requestAnimationFrame(drop)
+ }
+ drop(performance.now())
+}
+function catchIt(i){
+ if(g.lock||i>=g.choices.length)return
+ if(performance.now()>=g.deadline)i=-1
+ const buttons=document.querySelectorAll('.lane'),right=g.choices.indexOf(g.targets[g.cursor])
+ if(i>=0&&buttons[i].disabled)return
+ let ok=i===right
+ if(ok){
+ buttons[i].classList.add('good');buttons[i].disabled=true
+ $('word'+g.cursor).style.color='#247258'
+ if(++g.cursor<g.targets.length){sound(620);$('fb').textContent='✓ Tiếp theo · '+g.targets[g.cursor][g.reverse?2:0];return}
+ g.points++;g.streak++;g.best=Math.max(g.best,g.streak);sound(810)
+ }else{
+ g.streak=0;g.targets.forEach(v=>g.wrong.add(v));sound(210)
+ if(i>=0)buttons[i].classList.add('bad')
+ g.targets.forEach(v=>buttons[g.choices.indexOf(v)].classList.add('good'))
+ }
+ g.lock=true;cancelAnimationFrame(frameId)
+ $('fb').textContent=(ok?'✓ ':i===-1?'Hết giờ · ':'Đáp án · ')+g.targets.map(v=>v[2]+' '+v[0]+' · '+v[1]).join(' → ')
+ later(()=>{if(++g.n===g.items.length){g.review=g.rounds.flat();finish()}else fall()},ok?950:1850)
+}
+addEventListener('keydown',e=>{if(g?.i===0&&!g.lock&&document.querySelector('.lane')&&!e.repeat&&/^[1-5]$/.test(e.key))catchIt(+e.key-1)})
+function memory(){
+ g.deck=mixUp(g.items.flatMap((a,j)=>[j*2,j*2+1]));g.pick=null
+ board('<div id="pairs" class="meta"></div><h2>Ghép đúng nghĩa</h2><div class="cards">'+g.deck.map((id,i)=>'<button id="c'+i+'" class="'+(id%2?'vi':'ko')+'" onclick="flipCard('+i+')">'+(id%2?'Việt':'한')+'</button>').join('')+'</div><div id="fb" class="feedback">Xanh · Tiếng Hàn　 Tím · Tiếng Việt</div>')
+ pairCount()
+}
+function pairCount(){$('pairs').textContent=g.points+'/'+g.items.length+' cặp　·　'+g.errors+' lần nhầm'}
+function flipCard(i){
+ let b=$('c'+i),id=g.deck[i],w=g.items[id>>1]
+ if(g.lock||b.disabled)return
+ if(g.pick!==null&&g.deck[g.pick]%2===id%2){$('fb').textContent='Hãy lật một thẻ khác màu.';return}
+ b.classList.add('open');b.textContent=w[id%2];b.disabled=true;sound(480)
+ if(g.pick===null){g.pick=i;$('fb').textContent=id%2?'Chọn thẻ xanh tương ứng':'Chọn thẻ tím tương ứng';return}
+ let j=g.pick,other=g.items[g.deck[j]>>1];g.pick=null
+ if(w===other){
+ g.points++;sound(920);[i,j].forEach(k=>$('c'+k).className='found')
+ $('fb').textContent='✓ '+w[0]+' · '+w[1]
+ if(g.points===g.items.length){g.lock=true;later(finish,800)}
+ }else{
+ g.errors++;g.wrong.add(w);g.wrong.add(other);g.lock=true
+ $('fb').textContent=w[0]+' = '+w[1]+'　·　'+other[0]+' = '+other[1]
+ later(()=>{[i,j].forEach(k=>{let c=$('c'+k);c.textContent=g.deck[k]%2?'Việt':'한';c.classList.remove('open');c.disabled=false});g.lock=false;$('fb').textContent='Thử lại nhé!'},1450)
+ }
+ pairCount()
+}
+function phrase(){
+ g.lock=false;g.parts=g.items[g.n][0].split(' ');g.selected=[]
+ do{g.pool=mixUp(g.parts)}while(g.pool.join(' ')===g.parts.join(' '))
+ board(meta()+'<h2>'+g.items[g.n][1]+'</h2><div id="answer" class="strip"></div><div id="pool" class="strip"></div><div id="fb" class="feedback">Chọn các mảnh để tạo câu</div><div class="actions"><button onclick="speak((g.review||g.items)[g.n][0])">🔊 Nghe</button><button id="hint" onclick="hintNext()">Gợi ý</button><button class="go" id="check" onclick="checkPhrase()">Kiểm tra</button></div><small id="audioMsg"></small>')
+ arrange()
+}
+function arrange(){
+ $('answer').innerHTML=g.selected.map((id,k)=>'<button onclick="removePart('+k+')">'+g.pool[id]+'</button>').join('')||'<small>✦　✦　✦</small>'
+ $('pool').innerHTML=g.pool.map((p,j)=>'<button '+(g.selected.includes(j)?'disabled':'')+' onclick="putPart('+j+')">'+p+'</button>').join('')
+ $('check').disabled=g.selected.length!==g.parts.length
+}
+function putPart(j){if(!g.lock&&!g.selected.includes(j)){g.selected.push(j);sound(450+g.selected.length*80);arrange()}}
+function removePart(j){if(!g.lock){g.selected.splice(j,1);arrange()}}
+function markMiss(){if(!g.wrong.has(g.items[g.n]))g.errors++;g.wrong.add(g.items[g.n])}
+function hintNext(){
+ if(g.lock)return
+ let k=g.parts.findIndex((p,i)=>g.pool[g.selected[i]]!==p)
+ if(k===-1){$('fb').textContent='Đã đúng thứ tự. Bấm Kiểm tra!';return}
+ markMiss();g.selected=g.selected.slice(0,k);arrange();$('fb').textContent='Mảnh tiếp theo · '+g.parts[k]
+}
+function checkPhrase(){
+ if(g.lock)return
+ if(g.selected.map(j=>g.pool[j]).join(' ')!==g.items[g.n][0]){
+ markMiss();sound(230);let k=g.parts.findIndex((p,i)=>g.pool[g.selected[i]]!==p)
+ g.selected=g.selected.slice(0,k);arrange();$('fb').textContent='Thử lại từ mảnh thứ '+(k+1)+' nhé.';return
+ }
+ g.points++;g.lock=true;sound(850);$('fb').textContent='✓ '+g.items[g.n][0]+'.'
+ later(()=>++g.n===g.items.length?finish():phrase(),1100)
+}
+function finish(){
+ if(g.paid)return
+ g.paid=true;g.lock=true;let i=g.i
+ let base=[g.points+(g.hard?Math.floor(g.points/2):0),g.points+Math.max(0,2-Math.floor(g.errors/3)),(g.hard?8:6)-g.errors][i]
+ let spool=g.hard&&(i!==0||g.points>=7)?1:0;s.thread+=spool;let gain=base*g.boost;s.bag[i]+=gain
+ if(g.boost===2&&gain)s.bonus=(i+1+rand(2))%3
+ let miniPrize=gain?earn(5,titles[i]):'';render();sound(960)
+ const stats=[g.points+'/'+g.items.length+' lượt đúng · Chuỗi tốt nhất '+g.best,g.points+' cặp · '+g.errors+' lần nhầm',g.points+' câu đúng · '+g.errors+' câu cần hỗ trợ'][i]
+ board('<h2>'+stats+'</h2><div class="loot">+'+gain+' '+icons[i]+(spool?'　+1 🧵':'')+'</div><small>'+base+' × '+g.boost+' · Trong kho có '+s.bag[i]+' '+mat[i].toLowerCase()+'</small><p>'+miniPrize+'</p><div class="review">'+(g.review||g.items).map((a,k)=>'<div class="row"><span>'+(g.wrong.has(a)?'↻ ':'✓ ')+'<b>'+a[0]+'</b> · '+a[1]+'</span><button onclick="speak((g.review||g.items)['+k+'][0])" aria-label="Nghe '+a[0]+'">🔊</button></div>').join('')+'</div><small id="audioMsg">'+(g.wrong.size?'↻ Ôn lại các mục đã nhầm hoặc dùng gợi ý.':'')+'</small><div class="actions"><button id="againMini" onclick="launch(g.i)">Chơi lại</button><button onclick="launch((g.i+1)%3)">'+titles[(i+1)%3]+' →</button><button class="go" id="back" onclick="leave()">Về vườn</button></div>')
+}
+</script>
+
+<style>
+.sheet1{background-image:url(assets/set0.png)}
+.sheet2{background-image:url(assets/set1.png)}
+.sheet3{background-image:url(assets/set2.png)}
+#panel{gap:6px}.collections{display:flex;gap:3px}.collections button{flex:1;font-size:12px;padding:7px 0;border-radius:8px}.collections .pick{color:white;background:#513150}
+.rack{display:grid;grid-template-columns:1fr 1fr;gap:6px}.look{position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#fff,var(--tint));border:1px solid #64334e25;border-radius:13px;padding:0 2px 6px;display:grid;justify-items:center;font-size:13px}
+.look .doll{width:105px;margin:-6px 0 -8px}.look small{font-size:11px;color:#693c53}.look.on{border:2px solid #a43764}.look em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;color:#9c3955}
+#closet{padding:0;width:min(94vw,680px)}.fitting{display:grid;grid-template-columns:46% 54%;text-align:left}.mirror{display:grid;align-content:center;justify-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,var(--tint),#735579 68%,#392645 100%)}.mirror .doll{width:132%}.mirror button{background:#35233caa;color:white;padding:7px 14px;font-size:13px;margin-bottom:12px}.recipe{padding:18px}.recipe h2{margin:12px 0 4px}.recipe .row{font-size:13px}.recipe p{font-size:13px;line-height:1.4}.recipe .bar,.tracker .bar{border-radius:10px;background:#ebdedf;height:6px;overflow:hidden;margin:5px 0 11px}.bar i{display:block;height:100%;background:#b75079}.bar.full i{background:#26866c}.recipe button{padding:8px 11px}.recipe .primary{padding:12px}.tracker{display:block;text-align:left;background:#fff0d0;border-radius:12px;padding:8px 11px;font-size:13px;width:100%}.tracker .bar{background:#ecd9b3;margin:5px 0 0}.tracker small{display:block;margin-top:4px}
+.radiance{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 3px #fff)}.radiance i{position:absolute;left:var(--x);top:var(--y);color:var(--glow);font-style:normal;font-size:var(--size);animation:floatStar 2.8s var(--delay) infinite ease-in-out;text-shadow:0 0 2px white,0 0 5px var(--glow)}@keyframes floatStar{0%,100%{opacity:0;transform:translateY(8px) scale(.3)}50%{opacity:1;transform:translateY(-8px) rotate(35deg)}}
+.look .radiance,.model .radiance{display:none}
+#stock button{font-size:14px;padding:6px 10px;border-radius:20px;background:#eee3ff}#stock b{padding:6px 9px}
+@media(max-width:620px){.fitting{display:block}.mirror .doll{width:min(60vw,30vh)}.mirror button{margin-bottom:5px}.recipe{padding:10px 15px}.recipe h2{margin:2px 0 0;font-size:21px}.recipe .bar{margin:2px 0 5px}.recipe p{margin:6px auto}#stock{gap:3px}#stock b,#stock button{font-size:12px;padding:5px}.look .doll{width:120px}}
+</style>
+<dialog id="closet"></dialog>
+<script>
+s.thread??=0
+let page=Math.floor(s.gear[0]/4)
+const book=['Cơ bản','Seoul','Cổ tích','Thần thoại']
+const types=['Cơ bản','Hiếm','Sử thi','Huyền thoại','Thần thoại']
+const dyes=['#f2e5d4','#fce2e5','#d3edff','#decff7','#c6ecdb','#c9e3fa','#ffcae4','#ffd4cd','#abdfca','#ffcb96','#ecb5c7','#aaeaea','#e4ecff','#e0baff','#ffdf90','#ffcfe9']
+const sets=[
+['Vườn cúc non','데이지 정원',1,1,18,8,4,0],
+['Denim Hongdae','홍대의 청바지',1,2,6,18,10,0],
+['Sân khấu neon','네온 무대',1,3,12,14,24,0],
+['Tiệm bánh dâu','딸기 케이크',1,1,30,12,12,0],
+['Nữ hoàng rừng','숲의 여왕',2,1,46,25,12,3],
+['Hanbok phượng','봉황 한복',2,3,35,20,52,5],
+['Hồng nhung đêm','한밤의 장미',2,1,68,32,25,7],
+['Ngọc biển sâu','바다의 진주',2,2,22,80,46,9],
+['Thiên nga bạc','은빛 백조',3,2,48,110,70,15],
+['Nữ hoàng bướm','나비 여왕',3,1,130,60,90,20],
+['Nữ thần mặt trời','태양의 여신',3,3,75,95,180,28],
+['Cực quang vĩnh cửu','영원한 오로라',4,3,180,180,240,50]]
+names[0].push(...sets.map(a=>a[0]))
+const titleKR=['일상복','벚꽃 한복','파란 드레스','별빛 드레스',...sets.map(a=>a[1])]
+const family=j=>j<4?j:sets[j-4][3],rarity=j=>j<4?0:sets[j-4][2]
+const recipeFor=j=>j<4?[...cost(0,j),0]:sets[j-4].slice(4)
+const stash=()=>[...s.bag,s.thread],need=j=>recipeFor(j).map((n,i)=>Math.max(0,n-stash()[i]))
+const pct=j=>Math.floor(100*(total(recipeFor(j))-total(need(j)))/Math.max(1,total(recipeFor(j))))
+const signs=[...icons,'🧵'],goods=[...mat,'Chỉ ánh trăng']
+const threads='Mỗi ván Thử thách hoàn thành nhận 1 chỉ ánh trăng. Riêng Hứng hoa cần đúng ít nhất 7/10 lượt. Thưởng ×2 chỉ áp dụng cho hoa, pha lê và sao.'
+function threadInfo(){modal('<h2>🧵 Chỉ ánh trăng</h2><p>'+threads+'</p><button class="primary" onclick="this.closest(\'dialog\').close()">Đã hiểu</button>')}
+function aura(d){
+ if(d<12)return ''
+ return '<div class="radiance">'+Array.from({length:d===15?22:12},(_,i)=>'<i style="--x:'+(i%2?69+i*7%19:12+i*11%19)+'%;--y:'+(25+i*17%65)+'%;--size:'+(11+i%4*3)+'px;--delay:-'+i*.34+'s;--glow:'+ (d===15?['#fff5a0','#f492ff','#78faff'][i%3]:['#fff','#e793ff','#ffdb46'][d-12])+'">'+['✧','✦','⋆','✧'][d-12]+'</i>').join('')+'</div>'
+}
+function tracker(){
+ let j=s.pin
+ if(!j||s.owned[0].includes(j))return ''
+ return '<button class="tracker" onclick="preview('+j+')"><div class="row"><b>⚑ '+names[0][j]+'</b><b>'+pct(j)+'%</b></div><div class="bar"><i style="width:'+pct(j)+'%"></i></div><small>'+(total(need(j))?'Còn thiếu '+need(j).map((n,i)=>n?signs[i]+n:'').join(' '):'Đủ nguyên liệu · Chạm để may')+'</small></button>'
+}
+function rack(){
+ return '<div class="collections">'+book.map((b,i)=>'<button class="'+(i===page?'pick':'')+'" onclick="page='+i+';render()">'+b+'</button>').join('')+'</div><div class="rack">'+[0,1,2,3].map(k=>{
+ let j=k+4*page,on=s.gear[0]===j,have=s.owned[0].includes(j)
+ return '<button id="item'+j+'" class="look '+(on?'on':'')+'" style="--tint:'+dyes[j]+'" onclick="preview('+j+')">'+doll([j,0,0])+'<b>'+names[0][j]+'</b><small>'+(on?'✓ Đang mặc':have?'Đã có':total(need(j))?types[rarity(j)]+' · '+pct(j)+'%':'✦ Có thể may')+'</small><em>'+(j===s.pin?'⚑':j>=12?'✦':'')+'</em></button>'
+ }).join('')+'</div><small>Chạm để thử đồ · Đã sở hữu '+s.owned[0].length+'/16 bộ</small>'
+}
+function preview(j,acc=true){
+ let owned=s.owned[0].includes(j),equipped=s.gear[0]===j,ready=!total(need(j)),pin=s.pin===j
+ let bars=recipeFor(j).map((v,i)=>v?'<div class="row"><b>'+signs[i]+' '+goods[i]+'</b><span>'+stash()[i]+' / '+v+'</span></div><div class="bar '+(stash()[i]>=v?'full':'')+'"><i style="width:'+Math.min(100,100*stash()[i]/v)+'%"></i></div>':'').join('')
+ $('closet').innerHTML='<div class="fitting"><div class="mirror" style="--tint:'+dyes[j]+'">'+doll([j,...(acc?s.gear.slice(1):[0,0])],acc)+'<button onclick="preview('+j+','+(!acc)+')">'+(acc?'Ẩn phụ kiện':'Thử cùng phụ kiện')+'</button></div><div class="recipe"><div class="row"><b>'+types[rarity(j)]+' · '+titleKR[j]+'</b><button aria-label="Đóng" onclick="this.closest(\'dialog\').close()">✕</button></div><h2>'+names[0][j]+'</h2><p>'+(j?'Hợp với '+names[1][family(j)].toLowerCase()+' và '+names[2][family(j)].toLowerCase()+'.':'Trang phục khởi đầu.')+'</p>'+(owned?'<p>✓ Trong tủ đồ</p>':bars+(recipeFor(j)[3]?'<p>'+threads+'</p>':''))+'<div class="row">'+(!owned?'<button id="pin" onclick="pinDress('+j+')">'+(pin?'Bỏ ghim':'⚑ Ghim')+'</button>':'')+'<button id="wear" class="primary wide" '+(!ready&&!owned||equipped?'disabled':'')+' onclick="wearDress('+j+')">'+(equipped?'Đang mặc':owned?'Mặc ngay':ready?'Chế tạo & mặc':'Đã gom '+pct(j)+'%')+'</button></div></div></div>'
+ if(!$('closet').open)$('closet').showModal()
+}
+function pinDress(j){s.pin=s.pin===j?null:j;render();$('closet').close()}
+function wearDress(j){
+ if(!s.owned[0].includes(j)){
+ if(total(need(j)))return
+ let r=recipeFor(j);s.bag=s.bag.map((v,i)=>v-r[i]);s.thread-=r[3];s.owned[0].push(j)
+ }
+ if(s.pin===j)s.pin=null
+ $('closet').close();equip(j)
+}
+</script>
+
+<style>
+#town{aspect-ratio:1.5;position:relative;background:url(assets/town.png) center/cover;isolation:isolate;overflow:hidden;container-type:inline-size;touch-action:manipulation;user-select:none}
+#world{background:#43263e;align-self:start;position:sticky;top:0}#town[hidden],#garden[hidden]{display:none}#street{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:7px;background:#41263f}#street button{border:1px solid #ffffff30;color:#fff5dd;padding:7px 10px;background:#ffffff12;font-size:13px}#street button:first-child{background:#ffe5b6;color:#50233a}#tip{padding:8px 5px;background:#592e4a}#weather{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}#weather i{position:absolute;top:-10%;animation:drift 5s infinite linear;font-style:normal;color:#fff9be;text-shadow:0 0 5px gold}#weather.rain i{height:4%;width:1px;background:#fff9}#weather.rain{background:#19579333}#weather.night{background:linear-gradient(#2e1b7070,#2e1b7015)}@keyframes drift{to{transform:translate(-13cqw,80cqw) rotate(12deg)}}.spot{position:absolute;translate:-50% -50%;padding:0;display:grid;align-items:end;justify-content:center;background:none;min-width:16%;height:16%;z-index:3}.spot span{border:1.5px solid #ffeec3;background:#fff9e9;color:#42263b;font-size:clamp(11px,1.6cqw,19px);border-radius:40px;padding:5px 10px;box-shadow:0 3px 7px #2d163c55;white-space:nowrap}.spot:hover{box-shadow:none}.spot.highlight span{background:#ffe196}.spot:hover span{translate:0 -3px}.spot small{color:#8a385d;display:block;font-size:.82em}
+#traveller{position:absolute;left:50%;top:51%;width:17%;aspect-ratio:1;pointer-events:none;translate:-50% -88%;z-index:2}#traveller .doll{filter:drop-shadow(0 0 2px #fff) drop-shadow(1px 3px 2px #331d3380)}
+.pet{background:url(assets/companions.png) var(--pos) /200% 200%;width:72px;aspect-ratio:1;display:inline-block;vertical-align:middle;filter:drop-shadow(0 3px 3px #531b362e)}
+#traveller .pet,#hero .pet{position:absolute;bottom:6%;left:69%;width:44%;animation:petHop 1.6s alternate infinite}@keyframes petHop{to{translate:0 -7%}}
+#trail{position:absolute;inset:0;pointer-events:none}#trail b{position:absolute;translate:-50% -50%;width:7px;height:7px;border-radius:50%;background:#fff6ad;box-shadow:0 0 6px brown}
+#trip{padding:0;max-width:660px;max-height:94dvh;overflow:auto}#trip article{padding:18px}.barTitle{background:#47233f;color:#fff3d8;display:flex;justify-content:space-between;align-items:center;padding:11px 16px;position:sticky;top:0;z-index:4}.barTitle button{background:#ffffff20;color:white;padding:6px 10px}.barTitle h2{font:700 19px "Segoe UI",sans-serif}
+#trip button{margin:3px}#trip button:disabled{opacity:.55}#trip p{line-height:1.5}.lead{background:linear-gradient(120deg,#f9e6eb,#fceecf);border-radius:16px;padding:14px;margin:0 0 12px;font-size:15px}.lead strong{display:block;font-size:20px;margin-bottom:5px}.two,.three,.four{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.three>* ,.two>*,.four>*{min-width:0}.tile2,#trip button.tile2{background:#fff;border:1px solid #e7d0c5;border-radius:14px;padding:10px 4px;margin:0}.big{font-size:34px;display:block;margin:4px auto}.tile2 small,#trip small{display:block;line-height:1.55}.water{height:145px;position:relative;background:linear-gradient(#aee0f0,#438dbc 50%,#21588f);border:5px solid #d9edf4;border-radius:18px;overflow:hidden;margin:12px 0}.water b{position:absolute;top:0;height:100%;background:#b7f2a290;border-inline:2px dashed white}.water i{position:absolute;top:35%;font-style:normal;font-size:34px;translate:-50%;filter:drop-shadow(0 2px 2px #205)}.water:before{content:"◌　。　◦　◌　　。　◦　◌";color:white;font-size:25px;position:absolute;left:0;bottom:5%}.dig{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:415px;margin:12px auto}.dig button{font-size:23px;aspect-ratio:1;background:#64496e;color:white;padding:2px;margin:0!important}.dig .start{background:#da8c52}.dig .visited{background:#458878}#trip .primary{background:#91355e;color:white}#trip .rare{background:#654279;color:#fff3b0}#trip .rare small{color:white}.journal{text-align:left;border-bottom:1px solid #ead8d6;padding:10px 4px;font-size:14px}.journal b{display:block;color:#8c3158}.prize{font-weight:700;font-size:18px;color:#903058}.bump{animation:enter .4s}.ghost{filter:brightness(.15);opacity:.45}#trip .doll{max-width:225px;margin:auto}.legend{display:block;background:#f5e8ef;padding:7px;border-radius:12px;font-size:14px}.wingFx{position:absolute;inset:0;pointer-events:none;animation:twinkle 1.5s infinite alternate}.wingFx:before,.wingFx:after{content:"✶";color:white;position:absolute;left:13%;top:42%;text-shadow:0 0 5px gold}.wingFx:after{left:auto;right:13%}#trip .row{flex-wrap:wrap}#trip input{max-width:100%}#trip .note{color:#873660;font-weight:600;min-height:22px}
+@media(max-width:900px){#world{position:static}#street button{padding:6px 8px;font-size:12px}#trip article{padding:11px}.spot span{padding:3px 6px}.spot small{font-size:10px}.spot{height:15%}#trip .four{grid-template-columns:repeat(2,1fr)}#trip .tile2{font-size:14px}.barTitle h2{font-size:16px}#trip .pet{width:60px}#street{gap:3px;padding:4px}}
+@media(prefers-reduced-motion:reduce){#weather i,.pet,.wings,.radiance i{animation:none!important}}
+
+#cloud{position:relative;aspect-ratio:1.5;overflow:hidden;border-radius:15px;background:url(assets/cloud.png) center/cover}
+#cloud .portal{position:absolute;translate:-50%;width:20%;height:32%;top:28%;background:transparent;border:2px solid transparent;margin:0;border-radius:80px 80px 0 0}
+#cloud .portal:hover,#cloud .portal:focus-visible{border-color:white;box-shadow:0 0 15px white}
+#skyHero{position:absolute;width:23%;left:50%;top:91%;translate:-50% -90%;transition:left .55s,top .55s;pointer-events:none}
+#skyHero .pet{position:absolute;width:40%;bottom:3%;left:69%}
+#traveller{z-index:2}#loc6{left:68%!important;top:46%!important}
+#loc0{left:11%!important}#loc4{top:86%!important}
+@media(max-width:900px){#street{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#street button{padding:6px 2px}#street button:nth-of-type(4){grid-column:span 2}#loc6{left:69%!important;top:47%!important}.spot span{padding:3px 5px}#loc0{left:12%!important}.spot[onclick="island()"]{left:12%!important}#traveller{width:19%}.spot small{display:none}#loc1{top:8%!important}#loc2{top:9%!important}#loc0{top:10%!important}#loc5{top:59%!important}#loc3{top:56%!important}}
+@media(min-width:901px){#loc1{top:6%!important}#loc0{top:8%!important}#loc2{top:7%!important}#loc3{top:54%!important}#loc5{top:55%!important}}
+</style>
+<dialog id="trip"></dialog>
+<script>
+const places=['Rừng hồ ly','Thư viện','Hang pha lê','Hồ trăng','Nông trại','Xưởng may','Quảng trường']
+const roads=[[[36,42],[23,35],[16,31],[21,25]],[[49,40],[48,32],[51,26]],[[63,42],[77,35],[85,26]],[[35,56],[30,61],[26,68],[24,75]],[[50,60],[50,69],[48,74]],[[62,57],[66,68],[74,77],[82,78]],[[50,52]]]
+const marks=[[13,20],[50,14],[86,19],[12,67],[49,81],[87,68],[54,55]]
+const events=[
+ ['🌧️ Mưa xuân','비가 와요. 호수에 가 보세요.','Trời mưa. Ghé hồ để tăng cơ hội câu cá quý.',3],
+ ['🌈 Cầu vồng','무지개를 따라가세요.','Một đảo mây vừa hiện ra. Chạm cầu vồng để ghé thăm.',6],
+ ['🌕 Trăng tròn','숲에서 여우를 찾아보세요.','Tìm dấu chân hồ ly trong rừng để nhận trứng.',0],
+ ['☄️ Mưa sao','동굴에 별이 떨어졌어요.','Đào đúng chỗ trong hang sẽ nhận thêm sao.',2],
+ ['🚂 Tàu đêm','광장에서 기차를 타세요.','Đón chuyến tàu lên đảo mây tại quảng trường.',6],
+ ['🏮 Chợ phiên','시장에서 물건을 바꿔 보세요.','Đến quảng trường đổi vật phẩm với thương nhân.',6],
+ ['⚓ Tàu đắm','호수에 보물 상자가 있어요.','Câu cá thành công để tìm rương dưới hồ.',3],
+ ['🌱 Nắng ấm','농장에서 꽃이 피어요.','Mùa hoa bội thu, giống cây hiếm xuất hiện nhiều hơn.',4]]
+const pets=['Hồ ly đào','Rồng ngọc','Thỏ sao','Phượng lửa']
+const fishNames=['Cá vàng','Cá chép','Cá hồi','Cá nóc','Cá ngựa','Cá trăng','Cá cầu vồng','Cá rồng']
+const crops=['🍓 Dâu tây','🌷 Tulip','🎃 Bí ngô','🌻 Hướng dương','🪷 Sen ngọc','🌹 Hồng tuyết']
+const dayNumber=()=>{let d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
+let day=dayNumber(),week=Math.floor((day+3)/7),month=new Date().getMonth()+12*new Date().getFullYear()
+let defaults={actions:0,coins:25,visits:[],log:[],fish:[],plants:[],pets:[],pet:-1,eggs:1,hatch:0,feed:[0,0,0,0],wing:[0,1,1,1],branch:[0,0,0,0],fields:[null,null,null],tasks:[0,0,0,0,0,0],bits:[],secrets:[],blue:0,key:0,won:[],record:[],diary:[],trips:0,token:0,skin:false}
+let T=s.world=Object.assign(defaults,s.world||{})
+function rotate(){
+ day=dayNumber();week=Math.floor((day+3)/7);month=new Date().getMonth()+12*new Date().getFullYear()
+ if(T.day!==day){T.day=day;T.daily=0;T.dGift=false;T.shift=0}
+ if(T.week!==week){T.week=week;T.weekly=0;T.wGift=false}
+ if(T.month!==month){T.month=month;T.monthly=0;T.mGift=false}
+}
+rotate()
+setInterval(()=>{if(dayNumber()!==day&&!document.querySelector('dialog[open]')){rotate();render()}},15000)
+const eventId=()=> (day+Math.floor(T.shift/4))%8
+const unique=(arr,val)=>{if(!arr.includes(val))arr.push(val)}
+const petHTML=n=>n<0?'':'<span class="pet" style="--pos:'+n%2*100+'% '+Math.floor(n/2)*100+'%"></span>'
+const mate=()=>petHTML(T.pet)
+const choice=(label,cmd,cl='')=>'<button class="'+cl+'" onclick="'+cmd+'">'+label+'</button>'
+const lead=(a,b='')=>'<div class="lead"><strong>'+a+'</strong>'+b+'</div>'
+let tripTimer,tripFrame,routeBusy=false,inTown=true,lastPlace=6,tripAction=null
+function halt(){cancelAnimationFrame(tripFrame);clearTimeout(tripTimer);tripAction=null}
+function closeTrip(){halt();$('trip').close()}
+$('trip').oncancel=halt
+function box(name,body){
+ halt()
+ $('trip').innerHTML='<div class="barTitle"><h2>'+name+'</h2>'+choice('✕','closeTrip()')+'</div><article>'+body+'</article>'
+ if(!$('trip').open)$('trip').showModal()
+ $('trip').scrollTop=0
+}
+const street=$('world')
+street.insertAdjacentHTML('afterbegin','<div id="street"></div><div id="town"><div id="weather"></div><div id="trail"></div><div id="traveller"></div><div id="dots"></div></div>')
+function switchView(){
+ if(routeBusy||moving)return
+ inTown=!inTown
+ $('town').hidden=!inTown;$('garden').hidden=inTown
+ townUI()
+}
+function townUI(){
+ let e=eventId(),a=events[e]
+ $('traveller').innerHTML=doll(s.gear,true)+mate()
+ $('street').innerHTML=choice(inTown?'✿ Vườn sao':'⌂ Thị trấn','switchView()')+choice(a[0]+' · '+(4-T.shift%4)+((!T.dGift&&T.daily>=3)||(!T.wGift&&T.weekly>=15)||(!T.mGift&&T.monthly>=40)?' 🎁':''),'bulletin()')+choice('📖 Sổ tay','album()')+choice('🐾 Thú cưng'+(T.eggs?' •':''),'nursery()')+choice('🪙 '+T.coins,'market()')
+ $('dots').innerHTML=places.map((p,i)=>'<button class="spot '+(i===a[3]?'highlight':'')+'" id="loc'+i+'" style="left:'+marks[i][0]+'%;top:'+marks[i][1]+'%" onclick="travel('+i+')"><span>'+p+'<small>'+['숲','도서관','동굴','호수','농장','의상실','광장'][i]+'</small></span></button>').join('')
+ if(e===1||e===4)$('dots').innerHTML+='<button class="spot highlight" style="top:41%;left:8%" onclick="island()"><span>'+(e===1?'🌈':'🚂')+' Đảo mây</span></button>'
+ let fx=$('weather');if(fx.dataset.e!=e){
+ fx.dataset.e=e;fx.className=e===0?'rain':[2,3,4].includes(e)?'night':''
+ fx.innerHTML=Array.from({length:e===0?60:18},(_,i)=>'<i style="left:'+rand(115)+'%;animation-delay:-'+rand(90)/10+'s;animation-duration:'+(e===0?1.3:4+rand(6))+'s">'+['','✧','✦','☄','⋆','✦','·','❀'][e]+'</i>').join('')
+ }
+ if(!$('message').textContent)tip()
+}
+function travel(i){
+ if(routeBusy||document.querySelector('dialog[open]'))return
+ let hero=$('traveller'),path=[...roads[lastPlace].slice(0,-1).reverse(),[50,51],...roads[i]]
+ if(i===lastPlace)path=[]
+ routeBusy=true;hero.className='walk'
+ $('trail').innerHTML=path.map(([x,y])=>'<b style="left:'+x+'%;top:'+y+'%"></b>').join('')
+ let pos=0
+ function walk(){
+ if(pos===path.length){lastPlace=i;routeBusy=false;hero.className='';$('trail').innerHTML='';if(!document.querySelector('dialog[open]'))visit(i);return}
+ let [x,y]=path[pos++];hero.style.transition='top .115s linear,left .115s linear';hero.style.left=x+'%';hero.style.top=y+'%';setTimeout(walk,115)
+ }
+ walk()
+}
+$('town').onclick=e=>{
+ if(e.target.closest('button')||routeBusy)return
+ const r=$('town').getBoundingClientRect(),x=(e.clientX-r.left)*100/r.width,y=(e.clientY-r.top)*100/r.height
+ let distances=roads.map(a=>Math.min(...a.map(p=>Math.hypot(p[0]-x,(p[1]-y)*.7))))
+ travel(distances.indexOf(Math.min(...distances)))
+}
+function visit(i){unique(T.visits,i);save();[forest,library,cave,lake,farm,workshop,plaza][i]()}
+function entry(str){T.diary.unshift(str);T.diary=T.diary.slice(0,15)}
+function addBag(i,n){s.bag[i]+=n;return '+'+n+icons[i]}
+function earn(i,label){rotate();
+ let old=eventId(),extras=[],coins=5+rand(6)
+ T.actions++;T.daily++;T.weekly++;T.monthly++;T.shift++;T.tasks[i]++;T.coins+=coins
+ unique(T.log,old);extras.push('+'+coins+' 🪙')
+ if(T.pet>=0&&T.feed[T.pet]>=3)extras.push(addBag(T.pet%3,1))
+ if(T.eggs&&++T.hatch>=3){T.eggs--;T.hatch=0;let list=[0,1,2,3].filter(j=>!T.pets.includes(j)),n=list.length?list[rand(list.length)]:rand(4);unique(T.pets,n);T.pet=n;extras.push('Trứng nở · '+pets[n])}
+ if(T.actions%9===0||(!rand(18)&&T.eggs<2)){T.eggs++;extras.push('+1 trứng 🥚')}
+ if(!rand(6)){let n=rand(3);extras.push('Rương ẩn '+addBag(n,4))}
+ if(old!==eventId())extras.push('Thời tiết mới · '+events[eventId()][0])
+ if(T.fields.some(f=>f&&readyCrop(f)))extras.push('Có cây chín')
+ if(T.daily===3||T.weekly===15||T.monthly===40)extras.push('Có quà tại bảng tin');let msg=extras.join('  ·  ');entry(label+' · '+msg);render();return msg
+}
+function bulletin(){rotate();
+ const a=events[eventId()]
+ box('Bảng tin thị trấn',lead(a[0],a[1]+'<br>'+a[2])+'<p>Sự kiện tiếp theo sau '+(4-T.shift%4)+' hoạt động có thưởng. Mỗi ngày theo giờ máy có một sự kiện mở màn khác.</p>'+choice('Đến '+places[a[3]],'closeTrip();if(!inTown)switchView();travel('+a[3]+')','primary')+'<p>Khám phá đủ 8 sự kiện bằng cách hoàn thành hoạt động trong mỗi lần chúng xuất hiện.</p>'+milestones())
+}
+function milestones(){
+ let d=[['Ngày',T.daily,3,T.dGift,'15 xu + 4 hoa'],['Tuần',T.weekly,15,T.wGift,'1 trứng + 30 xu'],['Tháng',T.monthly,40,T.mGift,'Vầng trăng hộ mệnh + 60 xu']]
+ return d.map(([n,c,goal,got,gift],i)=>'<div class="journal row"><div><b>'+n+' · '+Math.min(c,goal)+'/'+goal+' hoạt động</b>'+gift+'</div>'+(got?'✓':c>=goal?choice('Nhận','claim('+i+')','primary'):'')+'</div>').join('')
+}
+function claim(i){rotate();
+ let k=['dGift','wGift','mGift'][i]
+ if(T[k]||[T.daily,T.weekly,T.monthly][i]<[3,15,40][i])return
+ T[k]=true;T.coins+=[15,30,60][i];if(i===0)s.bag[0]+=4;if(i===1)T.eggs++;if(i===2){T.halo=true;T.wearHalo=true}
+ render();bulletin()
+}
+</script>
+
+<script>
+function outcome(title,loot,msg,again){
+ sound(795)
+ box(title,'<div class="bump">'+lead(loot,msg)+'</div>'+choice('Về thị trấn','closeTrip()')+choice('Chơi tiếp',again,'primary')+'<p>'+choice('Xem sổ tay','album()')+'</p>')
+}
+function learn(text){return '<details><summary>Gợi ý tiếng Hàn</summary><p>'+text+'</p></details>'}
+function lake(){
+ box('Hồ trăng · 호수',lead('🎣 Thả câu','Đợi cá bơi vào dải xanh rồi kéo cần theo hướng tiếng Hàn. Thành công 3 lần trước khi trượt 3 lần.')+'<p>'+(eventId()===0?'Mưa làm lộ bóng cá quý.':eventId()===6?'Có rương chìm dưới xác tàu!':'Cá quý xuất hiện nhiều hơn khi mưa.')+'</p>'+learn('왼쪽 · Trái　 오른쪽 · Phải')+'<p>'+choice('Thả câu','cast()','primary')+'</p><small>Đã bắt '+T.fish.length+'/8 loài · Có thể dùng phím ← và →</small>')
+}
+let angling
+function cast(){
+ angling={hits:0,miss:0,target:0,can:true}
+ box('Câu cá',lead('<span id="fishDir"></span>','Kéo khi cá vào vùng xanh')+'<div id="fishScore"></div><div class="water"><b id="zone"></b><i id="float">🐟</i></div><div class="two">'+choice('← Kéo trái','pullFish(0)','primary')+choice('Kéo phải →','pullFish(1)','primary')+'</div><div class="note" id="notice"></div>')
+ let t0=performance.now()
+ function resetFish(){
+ let a=angling;a.target=rand(2);a.center=30+rand(41);a.width=15-a.hits*2
+ $('fishDir').textContent=['왼쪽으로 당기세요!','오른쪽으로 당기세요!'][a.target]
+ $('zone').style.left=a.center-a.width+'%';$('zone').style.width=2*a.width+'%'
+ $('fishScore').textContent='Kéo đúng '+a.hits+'/3　·　Trượt '+a.miss+'/3';a.can=true
+ }
+ angling.reset=resetFish;resetFish();tripAction='fish'
+ function swim(t){let a=angling;a.pos=50-43*Math.cos((t-t0)/690);$('float').style.left=a.pos+'%';tripFrame=requestAnimationFrame(swim)}swim(t0)
+}
+function pullFish(d){
+ let a=angling;if(tripAction!=='fish'||!a.can)return
+ a.can=false;let inside=Math.abs(a.pos-a.center)<=a.width,yes=d===a.target&&inside
+ if(yes)a.hits++;else a.miss++
+ sound(yes?740:190);$('notice').textContent=yes?'✓ Kéo tốt!':!inside?'Cá chưa ở trong vùng xanh.':'Sai hướng · '+(a.target?'오른쪽 là bên phải':'왼쪽 là bên trái')
+ if(a.hits===3){
+ let id=rand(100)<(eventId()===0?70:23)?4+rand(4):rand(4)
+ if(T.tasks[0]%5===4&&T.fish.length<8)id=fishNames.findIndex((_,j)=>!T.fish.includes(j))
+ unique(T.fish,id);unique(T.bits,0)
+ let item=fishNames[id],loot=addBag(1,3+(id>=4?5:0))
+ if(eventId()===6){loot+=' · Rương chìm '+addBag(2,9);unique(T.secrets,3)}
+ outcome('Câu thành công','🐟 '+item+' · '+loot,earn(0,item),'lake()');return
+ }
+ if(a.miss===3){box('Cá đã tuột khỏi cần',lead('Thử lại nhé','왼쪽 là trái, 오른쪽 là phải. Chờ tâm cá vào vùng xanh rồi kéo.')+choice('Câu lại','cast()','primary'));return}
+ tripTimer=setTimeout(a.reset,430)
+}
+addEventListener('keydown',e=>{if(tripAction==='fish'&&!e.repeat&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pullFish(+(e.key==='ArrowRight'))}})
+const dirs=[['위',-5,'lên'],['아래',5,'xuống'],['왼쪽',-1,'trái'],['오른쪽',1,'phải']]
+let mine
+function cave(){
+ mine={target:rand(25),guesses:[],start:12}
+ if(mine.target===12)mine.target=rand(2)?6:18
+ let r=Math.floor(mine.target/5)-2,c=mine.target%5-2
+ let clue=mixUp([[r,r>0?1:0],[c,c>0?3:2]].filter(a=>a[0])).map(([n,i])=>dirs[i][0]+' '+(Math.abs(n)===2?'두':'한')+' 칸').join(' → ')
+ box('Hang pha lê · 동굴',lead(clue,'Từ ô đèn lồng, đọc chỉ dẫn rồi đào đúng ô có kho báu. Bạn có 3 lần thử.')+'<div class="dig">'+Array.from({length:25},(_,i)=>'<button id="rock'+i+'" '+(i===12?'class="start" disabled':'onclick="dig('+i+')"')+'>'+(i===12?'🏮':'◆')+'</button>').join('')+'</div><p class="note" id="notice"></p>'+learn('위 · Lên　 아래 · Xuống　 왼쪽 · Trái　 오른쪽 · Phải<br>한 칸 · 1 ô　 두 칸 · 2 ô'))
+}
+function dig(i){
+ if(mine.guesses.includes(i)||mine.guesses.length>=3)return
+ mine.guesses.push(i);$('rock'+i).disabled=true
+ if(i===mine.target){
+ let first=!T.key;T.key=T.key||1;unique(T.bits,1)
+ let loot=addBag(1,7-mine.guesses.length)+(eventId()===3?' · Mưa sao '+addBag(2,8):'')
+ outcome('Kho báu dưới lòng đất','💎 '+loot,(first?'🗝️ 오래된 도서관에서 사용하세요. <br>':'')+earn(1,'Rương hang động'),'cave()');return
+ }
+ let dist=Math.abs(i%5-mine.target%5)+Math.abs(Math.floor(i/5)-Math.floor(mine.target/5))
+ $('rock'+i).textContent=dist===1?'🔥':'🪨'
+ $('notice').textContent=(dist===1?'Rất gần! ':'Chưa trúng. ')+'Còn '+(3-mine.guesses.length)+' lượt.'
+ if(mine.guesses.length===3){$('rock'+mine.target).textContent='💎';$('notice').innerHTML='Đáp án là ô 💎 '+choice('Bản đồ mới','cave()','primary')}
+}
+const seedKR=['딸기','튤립','호박','해바라기']
+const readyCrop=f=>f.water&&(Date.now()>=f.due||T.actions>=f.when)
+function farm(){
+ box('Nông trại · 농장',lead('Vườn bốn mùa','Gieo hạt miễn phí, tưới đúng cây. Sau 2 hoạt động có thưởng hoặc 2 phút, quay lại thu hoạch.')+'<div class="three" id="plots"></div><div id="sow"></div><p>Trời nắng ấm giúp bạn dễ trồng được hoa đột biến.</p>'+learn('딸기 · Dâu tây　튤립 · Tulip　호박 · Bí ngô　해바라기 · Hướng dương'))
+ function update(){
+ let h=T.fields.map((f,i)=>choice('<span class="big">'+(!f?'🟫':!f.water?'🌱':readyCrop(f)?crops[f.n].split(' ')[0]:'🌿')+'</span>'+(!f?'Gieo hạt':!f.water?'Tưới cây':readyCrop(f)?'Thu hoạch':Math.ceil((f.due-Date.now())/1000)+' giây')+'<small>Luống '+(i+1)+'</small>','plot('+i+')','tile2')).join('')
+ if(h!==$('plots').innerHTML)$('plots').innerHTML=h
+ tripTimer=setTimeout(update,1000)
+ }
+ update()
+}
+function plot(i){
+ let f=T.fields[i]
+ if(!f){$('sow').innerHTML='Chọn giống cho luống '+(i+1)+'<div class="two">'+seedKR.map((k,j)=>choice(crops[j]+' · '+k,'plant('+i+','+j+')')).join('')+'</div>';return}
+ if(!f.water){$('sow').innerHTML=lead(crops[f.n]+' · Chọn đúng tên cây để tưới')+mixUp([0,1,2,3]).map(j=>choice(seedKR[j],'waterPlot('+i+','+j+')')).join('')+'<p class="note" id="notice"></p>';return}
+ if(!readyCrop(f)){$('sow').textContent='Cây còn cần '+(f.when-T.actions)+' hoạt động hoặc đợi đồng hồ về 0.';return}
+ T.fields[i]=null;let id=rand(100)<(eventId()===7?60:15)?4+rand(2):f.n
+ unique(T.plants,id);unique(T.bits,2)
+ outcome('Mùa thu hoạch',crops[id]+' · '+addBag(0,id>=4?12:6),earn(2,crops[id]),'farm()')
+}
+function plant(i,j){if(T.fields[i])return;T.fields[i]={n:j,water:false};farm();plot(i)}
+function waterPlot(i,j){let f=T.fields[i];if(f.n!==j){$('notice').textContent='Đó là '+crops[j]+'. Thử lại nhé.';return}
+ Object.assign(f,{water:true,due:Date.now()+120000,when:T.actions+2});save();farm();$('sow').textContent='💧 Đã tưới · '+seedKR[j]}
+let pathGame
+function forest(){
+ let route=[];for(let i=0;i<4;i++){let a=rand(4);if(i&&a===route[i-1])a=(a+1)%4;route.push(a)}
+ pathGame={route,pos:0}
+ box('Rừng hồ ly · 숲',lead('🦊 Hãy nhớ đường về đền','Ghi nhớ 4 hướng tiếng Hàn. Khi sẵn sàng, ẩn chỉ dẫn và chọn lần lượt 4 mũi tên.')+'<h2>'+route.map(i=>dirs[i][0]).join(' · ')+'</h2><p>'+choice('Đã nhớ đường','forestRun()','primary')+'</p>'+learn('위 ↑　아래 ↓　왼쪽 ←　오른쪽 →'))
+}
+function forestRun(){
+ box('Theo dấu hồ ly',lead('🐾 <span id="foot">0 / 4</span>','Hãy chọn hướng theo trí nhớ.')+'<div class="three"><div></div>'+choice('↑','stepDir(0)')+'<div></div>'+choice('←','stepDir(2)')+choice('↓','stepDir(1)')+choice('→','stepDir(3)')+'</div><p id="notice"></p>')
+}
+function stepDir(i){
+ let a=pathGame
+ if(i!==a.route[a.pos]){a.pos=0;box('Lạc đường rồi!',lead(a.route.map(j=>dirs[j][0]).join(' · '),'Nhớ lại các hướng và thử lại từ đầu.')+choice('Quay lại đường mòn','forestRun()','primary'));return}
+ sound(500+80*a.pos);$('foot').textContent=++a.pos+' / 4'
+ if(a.pos===4){
+ unique(T.bits,3);let reward=addBag(0,5)
+ if(eventId()===2){T.eggs++;reward+=' · 🥚 +1 trứng'}
+ outcome('Đền hồ ly',reward,earn(3,'Dấu chân hồ ly'),'forest()')
+ }
+}
+</script>
+
+<script>
+const clues=['호수에서 물고기를 잡으세요.','동굴에서 보물을 찾으세요.','농장에서 수확하세요.','숲에서 여우를 따라가세요.','패션 대회에 참가하세요.']
+function library(){
+ let body=lead('📚 Thư viện cổ','Thủ thư Yuna · “Hãy mang về năm mảnh giấy nằm rải rác khắp thị trấn.”')
+ if(!T.key)body+=lead('🔒 동굴에서 열쇠를 찾으세요.','Một ổ khóa hình pha lê.')
+ else if(T.key===1)body+=choice('🗝️ Dùng chìa khóa cổ','unlock()','primary')
+ else body+=lead('🗝️ Phòng lưu trữ bí mật',T.skin?'Bản vẽ đã được may thành áo choàng.':T.blue?'Đưa bản vẽ đến xưởng may.':'Mỗi mảnh giấy là một manh mối cho bản vẽ ẩn.')
+ body+=clues.map((c,i)=>'<div class="journal">'+(T.bits.includes(i)?'✅ ':'◇ ')+c+'</div>').join('')
+ if(T.key===2&&T.bits.length===5&&!T.blue)body+=choice('Ghép bản vẽ','blueprint()','primary')
+ body+='<p>'+choice('Ôn từ trong Vườn sao','closeTrip();if(inTown)switchView()')+'</p>'
+ box('Thư viện · 도서관',body)
+}
+function unlock(){if(T.key!==1)return;T.key=2;unique(T.secrets,0);T.coins+=20;entry('Cửa bí mật · +20 xu');render();library()}
+function blueprint(){if(T.bits.length<5||T.key!==2)return;T.blue=1;unique(T.secrets,1);render();library()}
+function workshop(){
+ let list=lead('🪡 Xưởng may của Hana','Mở tủ để may trang phục. Chọn cánh đã sở hữu để nâng cấp theo một trong ba hướng.')+choice('Tủ trang phục','closeTrip();tab=0;render();document.querySelector("aside").scrollIntoView()'.replace('"aside"',"'aside'"),'primary')
+ let owned=s.owned[2].filter(Boolean)
+ list+=owned.length?'<div class="three">'+owned.map(i=>choice(names[2][i]+'<small>Cấp '+T.wing[i]+'/5</small>','evolve('+i+')','tile2')).join('')+'</div>':'<p>'+choice('May đôi cánh đầu tiên',"closeTrip();tab=2;render();document.querySelector('aside').scrollIntoView()")+'</p>'
+ list+=T.blue?lead('✧ Áo choàng nhật thực','Bản vẽ bí mật · 20 🌸 20 💎 20 ⭐ 50 🪙')+choice(T.skin?(T.useSkin?'Cất áo choàng':'Khoác áo choàng'):'May áo choàng','cape()','rare'):'<p>🔒 Bản vẽ chưa khám phá · '+T.bits.length+'/5 mảnh</p>'
+ if(T.halo)list+=choice(T.wearHalo?'Cất vầng trăng':'Đeo vầng trăng','T.wearHalo=!T.wearHalo;render();workshop()')
+ box('Xưởng may · 의상실',list+'<p id="notice" class="note"></p>')
+}
+function cape(){
+ if(!T.skin){
+ if(!T.blue||T.coins<50||!fits([20,20,20])){$('notice').textContent='Chưa đủ nguyên liệu.';return}
+ s.bag=s.bag.map(n=>n-20);T.coins-=50;T.skin=true;unique(T.secrets,2)
+ }
+ T.useSkin=!T.useSkin;render();workshop()
+}
+function evolve(i){
+ let lv=T.wing[i],branch=T.branch[i]
+ let html=lead(names[2][i]+' · Cấp '+lv+'/5',branch?'Hệ '+['','hoa','băng','sao'][branch]:'Chọn nguyên liệu để quyết định màu cánh từ cấp 2. Lựa chọn này được giữ đến cấp 5.')+doll([s.gear[0],s.gear[1],i],true)
+ if(lv<5)html+='<p>Cấp tiếp theo cần '+lv*10+' xu và '+lv*5+' nguyên liệu cùng hệ.</p>'+[1,2,3].filter(k=>!branch||branch===k).map(k=>choice('Nâng bằng '+icons[k-1],'upgradeWing('+i+','+k+')','primary')).join('')
+ else html+='<p>✦ Đã đạt cấp tối đa</p>'
+ box('Tiến hóa cánh',html+'<p class="note" id="notice"></p>'+choice('Xưởng may','workshop()'))
+}
+function upgradeWing(i,k){
+ let n=T.wing[i]
+ if(!s.owned[2].includes(i)||n>=5||T.branch[i]&&T.branch[i]!==k)return
+ if(s.bag[k-1]<5*n||T.coins<10*n){$('notice').textContent='Thiếu xu hoặc nguyên liệu.';return}
+ s.bag[k-1]-=5*n;T.coins-=10*n;T.branch[i]=k;T.wing[i]++;s.gear[2]=i;sound(940);render();evolve(i)
+}
+function outfit(w,mine){
+ if(!mine)return ''
+ let extra=T.useSkin?'<svg class="crown" viewBox="0 0 100 100"><path fill="#39235c" stroke="#ffd97b" d="M42 36Q24 47 17 84L32 79 36 89 50 82 66 89 71 78 84 84Q74 46 58 36Z"/><path fill="none" stroke="#e2a9fc" d="M41 40L22 77 34 70 50 77 66 70 79 77 58 40"/><g fill="gold"><circle cx="27" cy="70" r="1.7"/><circle cx="73" cy="70" r="1.7"/></g></svg>':''
+ if(T.wearHalo)extra+='<svg class="crown" viewBox="0 0 100 100"><ellipse cx="50" cy="11" rx="20" ry="6" fill="none" stroke="#ffdf70" stroke-width="2"/></svg>'
+ if(w&&T.wing[w]>2)extra+='<div class="wingFx"></div>'
+ return extra
+}
+function wingStyle(w,mine){
+ if(!mine||!w||T.wing[w]<2)return ''
+ let n=T.wing[w],k=T.branch[w]
+ return ' style="scale:'+(.96+n*.054)+';filter:hue-rotate('+([0,330,194,46][k]-[0,330,194,46][w])+'deg) drop-shadow(0 0 '+n+'px white);animation-duration:'+(2.6-n*.32)+'s"'
+}
+function nursery(){
+ box('Nhà thú cưng',lead('🥚 '+T.eggs+' trứng',T.eggs?'Trứng tiếp theo · '+T.hatch+'/3 hoạt động có thưởng. Loài chưa có được ưu tiên.':'Nhận trứng từ rừng đêm trăng, cửa hàng hoặc sau mỗi 9 hoạt động.')+'<div class="two">'+pets.map((p,i)=>'<div class="tile2">'+(T.pets.includes(i)?petHTML(i)+'<b style="display:block">'+p+'</b><small>Thân thiết '+T.feed[i]+'/3</small>'+choice(i===T.pet?'Cất':'Đi cùng','choosePet('+i+')')+(T.feed[i]<3?choice('Cho ăn · 2 🌸','feedPet('+i+')'):'♥'):'<div class="ghost">'+petHTML(i)+'</div>???')+'</div>').join('')+'</div><div id="notice" class="note"></div><p>Thú đi cùng đạt 3 tim giúp bạn nhặt thêm 1 nguyên liệu mỗi hoạt động.</p>'+choice('Đến chợ','market()'))
+}
+function choosePet(i){T.pet=T.pet===i?-1:i;render();nursery()}
+function feedPet(i){if(s.bag[0]<2){$('notice').textContent='Cần 2 hoa.';return}if(T.feed[i]>=3)return;s.bag[0]-=2;T.feed[i]++;render();nursery()}
+function plaza(){
+ box('Quảng trường · 광장',lead('Chào mừng đến làng Byeol','Minji · “Bảng tin sẽ chỉ cho bạn nơi đang có sự kiện. Hẹn gặp trên sàn diễn!”')+([1,4].includes(eventId())?choice('Đi đảo mây','island()','rare'):'')+'<div class="two">'+choice('🏆 Thi thời trang','closeTrip();compete()','primary')+choice('🏮 Cửa hàng','market()')+choice('✦ Bảng tin','bulletin()')+choice('📖 Sổ khám phá','album()')+'</div>'+milestones())
+}
+function market(){
+ let sale=eventId()===5
+ box('Cửa hàng · 시장',lead('🪙 '+T.coins+' xu',sale?'Phiên chợ mở · Giảm một nửa giá nguyên liệu!':'Mỗi hoạt động cho 5–10 xu. Bạn cũng có thể bán nguyên liệu dư.')+'<div class="three">'+mat.map((v,i)=>'<div class="tile2"><b>'+icons[i]+' × '+s.bag[i]+'</b><br>'+choice('Mua 5 · '+(sale?6:12)+' xu','trade('+i+',1)')+choice('Bán 5 · 5 xu','trade('+i+',0)')+'</div>').join('')+'</div>'+choice('🥚 Mua trứng · 40 xu','trade(3,1)','primary')+(sale?choice('Bản đồ đảo · 20 xu','trade(4,1)','rare'):'')+(T.token?choice('Dùng bản đồ · '+T.token,'island()'):'')+'<div class="note" id="notice"></div>')
+}
+function trade(i,buy){
+ let cost=i===3?40:i===4?20:eventId()===5?6:12
+ if(buy){if(T.coins<cost){$('notice').textContent='Chưa đủ xu.';return}T.coins-=cost;if(i===3)T.eggs++;else if(i===4)T.token++;else s.bag[i]+=5}
+ else{if(s.bag[i]<5){$('notice').textContent='Cần ít nhất 5 nguyên liệu.';return}s.bag[i]-=5;T.coins+=5}
+ render();market();$('notice').textContent=buy?'Đã mua!':'Đã bán!'
+}
+function island(){
+ if(![1,4].includes(eventId())&&!T.token)return
+ T.test=rand(3)
+ box('Đảo trên mây · 구름섬',lead(['빨간 문을 여세요.','파란 문을 여세요.','노란 문을 여세요.'][T.test],'Chạm vào cánh cổng được nhắc đến trong lời nhắn.')+'<div id="cloud">'+[0,1,2].map(i=>'<button class="portal" aria-label="Cổng '+['đỏ','xanh','vàng'][i]+'" style="left:'+(22+i*28)+'%" onclick="door('+i+')"></button>').join('')+'<div id="skyHero">'+doll(s.gear,true)+mate()+'</div></div><div id="notice" class="note"></div>')
+}
+function door(i){
+ if(tripAction==='portal')return
+ if(i!==T.test){$('notice').textContent='Cánh cửa này không mở. Thử lại nhé.';return}
+ if(![1,4].includes(eventId())){if(!T.token)return;T.token--}
+ unique(T.secrets,4);T.trips++
+ let loot='☁️ '+addBag(2,8),msg=earn(4,'Đảo trên mây')
+ tripAction='portal';$('skyHero').style.left=(22+28*i)+'%';$('skyHero').style.top='58%';$('notice').textContent=loot
+ tripTimer=setTimeout(()=>outcome('Kho báu trên mây',loot,msg,'plaza()'),680)
+}
+function album(){
+ let pages=[['Cá',fishNames,T.fish],['Cây trồng',crops,T.plants],['Thú đồng hành',pets,T.pets],['Địa điểm',places,T.visits],['Sự kiện',events.map(a=>a[0]),T.log],['Bí mật',['Kho lưu trữ','Bản vẽ thất lạc','Áo choàng nhật thực','Rương tàu đắm','Đảo trên mây'],T.secrets]]
+ box('Sổ khám phá',lead(T.daily+' lượt hôm nay · '+T.actions+' hoạt động','Đã tìm thấy '+T.bits.length+'/5 mảnh giấy · '+s.owned[0].length+'/16 trang phục')+pages.map(([title,a,list])=>'<details class="journal"><summary>'+title+' · '+list.length+'/'+a.length+'</summary><div class="two">'+a.map((v,i)=>'<div class="tile2">'+(list.includes(i)?v:'◇ ???')+'</div>').join('')+'</div></details>').join('')+'<p>'+choice('Bảng tin','bulletin()')+choice('Hướng dẫn','guideTown()')+choice('Sao lưu','backup()')+'</p><b>Nhật ký gần đây</b>'+T.diary.map(line=>'<div class="journal">'+line+'</div>').join(''))
+}
+function guideTown(){
+ box('Seoul Dream · Hướng dẫn',lead('Chuyến đi đầu tiên','Chạm vào địa điểm để tự đi theo đường mòn. Thử tìm kho báu trong hang rồi ghé thư viện.')+'<p>Hồ câu, rừng, nông trại, hang và đảo có phần thưởng riêng. Hoàn thành hoạt động, mini game có thưởng hoặc thi thời trang để ấp trứng và chuyển sự kiện. Đọc bảng tin để nhận quà theo ngày, tuần và tháng.</p><p>Vào Vườn sao để học từ, ghép thẻ, xếp câu và kiếm chỉ. Tủ đồ cho phép thử, ghim và may. Xưởng may có tiến hóa cánh. Chạm số xu để mở cửa hàng.</p><p>Chế độ chơi đơn ngoại tuyến. Điểm và kho đồ được lưu trong trình duyệt. Hãy sao lưu trước khi đổi máy, đổi tên tệp hoặc xóa dữ liệu trình duyệt.</p>'+choice('Luật thi và mini game','closeTrip();help()')+choice('Sao lưu','backup()','primary'))
+}
+</script>
+
+<script>
+let pendingSave
+function backup(){
+ pendingSave=null
+ box('Sao lưu tiến trình',lead('Lưu trên thiết bị','Tải tệp JSON về máy để chuyển tiến trình. Chỉ chọn tệp do trò chơi này tạo.')+choice('Tải bản lưu','exportGame()','primary')+'<p>Khôi phục từ tệp</p><input type="file" accept=".json" onchange="importGame(this.files[0])"><p id="confirmRestore" class="note"></p>')
+}
+function exportGame(){
+ let a=document.createElement('a');a.download='SeoulDream-'+day+'-'+T.actions+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,player:s})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function importGame(file){
+ pendingSave=null
+ try{
+ if(!file||file.size>200000)throw Error()
+ const raw=JSON.parse(await file.text()),v=raw.player,w=v.world
+ let number=(n,max=1e9)=>Number.isSafeInteger(n)&&n>=0&&n<=max,list=(a,n,max)=>Array.isArray(a)&&a.length===n&&a.every(x=>number(x,max))
+ if(raw.version!==1||!w||!list(v.bag,3)||!list(v.gear,3,15)||v.owned.length!==3||!v.owned.every((a,i)=>Array.isArray(a)&&a.includes(0)&&a.includes(v.gear[i])&&a.every(j=>number(j,i?3:15)))||!number(v.bonus,2)||!number(v.thread)||!number(v.round)||!number(v.rp)||!number(v.wins)||v.pin!=null&&!number(v.pin,15))throw Error()
+ for(let k of ['actions','day','week','month','shift','daily','weekly','monthly','coins','eggs','hatch','blue','key','trips','token'])if(!number(w[k]))throw Error()
+ for(let k of ['visits','log','fish','plants','pets','bits','secrets','record','won'])if(!Array.isArray(w[k])||!w[k].every(x=>number(x,15)))throw Error()
+ if(!Number.isInteger(w.pet)||w.pet< -1||w.pet>3||!list(w.feed,4,3)||!list(w.wing,4,5)||!list(w.branch,4,3)||!list(w.tasks,6)||w.fields.length!==3||!w.fields.every(f=>f===null||number(f.n,3)&&(!f.water||number(f.due,1e14)&&number(f.when)))||!w.diary.every(t=>typeof t==='string'&&t.length<600&&!/[<>]/.test(t)))throw Error()
+ pendingSave=v;$('confirmRestore').innerHTML=v.rp+' RP · '+w.actions+' hoạt động. Thay thế tiến trình hiện tại?<br>'+choice('Xác nhận khôi phục','restoreGame()','primary')
+ }catch{$('confirmRestore').textContent='Bản lưu không hợp lệ. Tiến trình hiện tại được giữ nguyên.'}
+}
+function restoreGame(){
+ if(!pendingSave)return
+ try{localStorage.setItem(key,JSON.stringify(pendingSave));location.reload()}catch{$('confirmRestore').textContent='Trình duyệt đang chặn lưu dữ liệu.'}
+}
+$('garden').hidden=true
+</script>
+<script>$('hero').style.cssText='left:50%;top:60%';tip();render()
+</script></html>
+
+

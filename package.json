@@ -1,0 +1,1 @@
+{"name":"seoul-dream","private":true,"scripts":{"build":"node build.cjs","test":"node build.cjs && node work/testtown.cjs outputs/Seoul-Dream.html && node work/testextra.cjs && node work/testallflowers.cjs"},"devDependencies":{"playwright-core":"1.66.1"}}
